@@ -8,14 +8,11 @@
 <body>
 <section id="authPanel" class="authbox">
 <div class="brand"><span class="logo">{/}</span>DSA Desk</div>
-<h1 id="authHeading">Sign in to DSA Desk</h1><p>Your questions, bookmarks and revision notes across devices.</p>
-<form id="authForm" hidden><label>Login ID or email<input id="loginId" name="username" autocomplete="username" required minlength="3" maxlength="80"></label>
-<label>Password<input id="password" type="password" autocomplete="current-password" required maxlength="128"></label>
-<button id="authSubmit" class="primary">Sign in</button><button id="authSwitch" type="button">Create an account</button></form>
+<h1 id="authHeading">Sign in to DSA Desk</h1><p>Continue with Google to access your progress across devices.</p>
 <div id="googleSign"></div><p id="authMessage" role="status"></p><button id="reloadAuth" hidden>Retry</button></section>
 <dialog id="accountDialog" class="authbox"><button id="closeAccount" class="close">Close</button><h2>My account</h2><p id="accountName"></p>
-<section id="googleLinkGroup" hidden><h3>Link Google sign-in</h3><div id="linkGoogle"></div></section>
-<form id="addPassword" hidden><h3>Add a password login</h3><label>Login ID or email<input id="newId" required minlength="3" maxlength="80" autocomplete="username"></label><label>Password (12–128 characters)<input id="newPassword" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></label><button>Add login</button></form>
+
+
 <details><summary>Import previous progress</summary><p>In your original browser, drag <a id="exportOld">Export DSA progress</a> to the bookmarks bar. Open your original sheet and click that bookmark to download your backup.</p><label>Import into this account<input id="importFile" type="file" accept=".json,application/json"></label>
 <p>Completed questions and bookmarks are combined. Existing account notes and revisit choices take priority.</p><button id="importLocal" hidden>Import progress from this browser</button></details>
 <p id="accountMessage" role="status"></p><button id="logout">Sign out</button></dialog>

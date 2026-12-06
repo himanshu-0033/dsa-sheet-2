@@ -73,18 +73,6 @@ cloud.channel?.addEventListener('message',e=>{
   if(e.data.auth) location.reload();
   else if(e.data.saved===cloud.user?.id) refreshProgress();
 });
-let authMode='login';
-function setMode(mode) {
-  authMode=mode;
-  const creating=mode==='register';
-  el('authHeading').textContent=creating ? 'Create your account' : 'Sign in to DSA Desk';
-  el('authSubmit').textContent=creating ? 'Create account' : 'Sign in';
-  el('authSwitch').textContent=creating ? 'Already registered? Sign in' : 'Create an account';
-  el('password').autocomplete=creating ? 'new-password' : 'current-password';
-  el('password').minLength=creating ? 12 : 1;
-  el('authMessage').textContent='';
-}
-el('authSwitch').onclick=()=>setMode(authMode==='login'?'register':'login');
 function finishAuth() {
   cloud.channel?.postMessage({auth:true});
   location.reload();
@@ -97,31 +85,20 @@ function canManage() {
 async function authenticate(body, message) {
   try { await api(body); finishAuth(); } catch(error) { message.textContent=error.message; }
 }
-el('authForm').onsubmit=async e=>{
-  e.preventDefault();
-  el('authSubmit').disabled=true;
-  await authenticate({action:authMode,login:el('loginId').value.trim(),password:el('password').value},el('authMessage'));
-  el('authSubmit').disabled=false;
-};
-el('addPassword').onsubmit=async e=>{
-  e.preventDefault();
-  if(canManage()) await authenticate({action:'addPassword',login:el('newId').value.trim(),password:el('newPassword').value},el('accountMessage'));
-};
 el('logout').onclick=async()=>{
   if(canManage()) await authenticate({action:'logout'},el('accountMessage'));
 };
 function googleButton() {
-  if (!cloud.googleId || cloud.user?.hasGoogle) return;
-  const place=el(cloud.user ? 'linkGoogle' : 'googleSign');
+  const place=el('googleSign');
+  if (!cloud.googleId) {
+    el('authMessage').textContent='Google sign-in is not configured yet.';
+    return;
+  }
   const script=document.createElement('script');
   script.src='https://accounts.google.com/gsi/client';
   script.onload=()=>{
     google.accounts.id.initialize({client_id:cloud.googleId,nonce:cloud.nonce,auto_select:false,
-      callback:res=>{
-        if(cloud.user && !canManage()) return;
-        authenticate({action:cloud.user?'linkGoogle':'google',credential:res.credential},
-                     el(cloud.user?'accountMessage':'authMessage'));
-      }});
+      callback:res=>authenticate({action:'google',credential:res.credential},el('authMessage'))});
     google.accounts.id.renderButton(place,{theme:'filled_black',size:'large',text:'continue_with'});
   };
   script.onerror=()=>{place.textContent='Google sign-in could not load. Refresh to retry.';};
@@ -185,8 +162,6 @@ async function boot() {
       el('profileName').textContent=label;
       el('profileInitial').textContent=label.charAt(0).toUpperCase();
       el('accountName').textContent=label;
-      el('addPassword').hidden=cloud.user.hasPassword;
-      el('googleLinkGroup').hidden=cloud.user.hasGoogle || !cloud.googleId;
       try {
         const old=readLegacy();
         el('importLocal').hidden=!(old.done.length || old.saved.length || Object.keys(old.revision || {}).length || Object.keys(old.notes).length);
@@ -194,8 +169,7 @@ async function boot() {
       document.body.classList.add('signed-in');
       el('authPanel').hidden=true;
       showSync('Saved to account');
-    } else {setMode('login');el('authForm').hidden=false;}
-    googleButton();
+    } else {googleButton();}
   } catch(error) {el('authMessage').textContent=error.message;el('reloadAuth').hidden=false;}
 }
 boot();

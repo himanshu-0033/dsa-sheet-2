@@ -1,6 +1,6 @@
 # DSA Desk accounts
 
-A multi-user edition of the 682-question A2Z sheet. Each account has its own completed questions, bookmarks, revisit choices and roadmap notes. The Flask API uses MongoDB for accounts and progress, scrypt password hashes and expiring server-side sessions. The browser authenticates with an HTTP-only cookie. Google tokens are verified on the server.
+A multi-user edition of the 682-question A2Z sheet. Each account has its own completed questions, bookmarks, revisit choices and roadmap notes. The Flask API uses MongoDB for accounts and progress, and expiring server-side sessions. The browser authenticates with an HTTP-only cookie. Google tokens are verified on the server.
 
 ## Deploy this repository on Vercel
 
@@ -8,7 +8,7 @@ A multi-user edition of the 682-question A2Z sheet. Each account has its own com
 2. In MongoDB Atlas, create a database user with read/write access to the application database. Allow connections from your deployment's outbound addresses in Atlas Network Access.
 3. In this project's Vercel environment variables, set **MONGODB_URI** to the Atlas driver connection string with the database user's credentials. Set **MONGODB_DB** to your database name (default `dsa_sheet_2`).
 4. In Google Cloud Console, configure the OAuth consent screen and create an OAuth client of type **Web application**. Add your exact frontend origin, such as `https://your-project.vercel.app`, to **Authorized JavaScript origins**. For a testing-only consent screen, add your testers. Set **GOOGLE_CLIENT_ID** in Vercel to this client ID.
-5. Deploy or redeploy after setting the variables. Register a login ID and password or use Continue with Google. In **My account**, you can link the other sign-in method to the same account. Using the same email text alone does not link two identities.
+5. Deploy or redeploy after setting the variables. Choose **Continue with Google**. Previously linked Google accounts retain their progress. Legacy accounts created with only a password require a separate progress migration.
 
 ## Local development
 

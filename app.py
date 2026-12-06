@@ -1,8 +1,6 @@
 import hashlib
-import hmac
 import json
 import os
-import re
 import secrets
 import time
 from datetime import datetime, timedelta, timezone
@@ -32,7 +30,6 @@ COOKIE = "dsa_session"
 NONCE = "dsa_google_nonce"
 SESSION_AGE = 60 * 60 * 24 * 7
 REVISION = {"", "visited", "revisit", "revised"}
-DUMMY_SALT = bytes(16)
 
 
 @lru_cache(maxsize=1)
@@ -41,7 +38,6 @@ def database():
     if not uri:
         abort(503, "Account storage is not configured.")
     db = MongoClient(uri, serverSelectionTimeoutMS=6000, maxPoolSize=8)[os.getenv("MONGODB_DB", "dsa_sheet_2")]
-    db.users.create_index("login", unique=True, sparse=True)
     db.users.create_index("google", unique=True, sparse=True)
     db.sessions.create_index("expires", expireAfterSeconds=0)
     db.limits.create_index("expires", expireAfterSeconds=0)
@@ -79,7 +75,7 @@ def logged_in():
     token = request.cookies.get(COOKIE, "")
     if len(token) != 43:
         return None
-    session = database().sessions.find_one({"_id": digest(token), "expires": {"$gt": utc()}})
+    session = database().sessions.find_one({"_id": digest(token), "provider": "google", "expires": {"$gt": utc()}})
     return database().users.find_one({"_id": session["user"]}) if session else None
 
 
@@ -88,8 +84,7 @@ def empty_progress():
 
 
 def public_user(user):
-    return {"id": str(user["_id"]), "name": user.get("login") or user.get("email", "Google account"),
-            "hasGoogle": "google" in user, "hasPassword": "password" in user}
+    return {"id": str(user["_id"]), "name": user["email"]}
 
 
 def user_payload(user):
@@ -98,7 +93,7 @@ def user_payload(user):
 
 def sign_in(user):
     token = secrets.token_urlsafe(32)
-    database().sessions.insert_one({"_id": digest(token), "user": user["_id"],
+    database().sessions.insert_one({"_id": digest(token), "user": user["_id"], "provider": "google",
                                     "expires": utc() + timedelta(seconds=SESSION_AGE)})
     old = request.cookies.get(COOKIE)
     if old:
@@ -107,24 +102,6 @@ def sign_in(user):
     cookie(response, COOKIE, token, SESSION_AGE)
     cookie(response, NONCE, "", 0)
     return response
-
-
-def credentials(body, new):
-    login, password = body.get("login"), body.get("password")
-    if not isinstance(login, str) or not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9._@+\-]{2,79}", login.strip()):
-        abort(400, "Use a 3–80 character login ID or email.")
-    if not isinstance(password, str) or not 1 <= len(password) <= 128 or (new and len(password) < 12):
-        abort(400, "New passwords must be 12–128 characters." if new else "Enter a valid password.")
-    return login.strip().lower(), password
-
-
-def derive(password, salt):
-    return hashlib.scrypt(password.encode(), salt=salt, n=2**17, r=8, p=1, dklen=32, maxmem=192*1024*1024)
-
-
-def new_password(password):
-    salt = secrets.token_bytes(16)
-    return salt.hex() + ":" + derive(password, salt).hex()
 
 
 def normalize_id(value):
@@ -250,30 +227,11 @@ def account():
     if not isinstance(body, dict):
         abort(400, "Invalid request.")
     action = body.get("action")
-    user = logged_in()
-    if action in ("register", "login", "google", "linkGoogle", "addPassword"):
+    if action == "google":
         ip = request.remote_addr or ""
         if os.getenv("VERCEL"):
             ip = request.headers.get("x-vercel-forwarded-for", ip).split(",")[0]
         limit("auth", ip, 45)
-    if action in ("register", "login"):
-        login, password = credentials(body, action == "register")
-        limit("login-id", login, 18)
-        if action == "register":
-            user = {"login": login, "password": new_password(password), "version": 0}
-            try:
-                database().users.insert_one(user)
-            except DuplicateKeyError:
-                abort(409, "This login ID is unavailable.")
-        else:
-            user = database().users.find_one({"login": login})
-            salt, stored = user["password"].split(":") if user and "password" in user else (DUMMY_SALT.hex(), "0"*64)
-            if not hmac.compare_digest(derive(password, bytes.fromhex(salt)).hex(), stored):
-                abort(401, "Incorrect login ID or password.")
-        return sign_in(user)
-    if action not in ("google",) and (not user or body.get("account") != str(user["_id"])):
-        abort(401, "Account changed or session expired. Sign in again.")
-    if action in ("google", "linkGoogle"):
         client_id = os.getenv("GOOGLE_CLIENT_ID")
         if not client_id:
             abort(503, "Google sign-in is not configured.")
@@ -285,17 +243,6 @@ def account():
         if not nonce or claims.get("nonce") != nonce or not claims.get("sub") or not claims.get("email_verified"):
             abort(401, "Refresh and try Google sign-in again.")
         sub = claims["sub"]
-        if action == "linkGoogle":
-            if user.get("google", sub) != sub:
-                abort(409, "A Google ID is already linked.")
-            try:
-                matched = database().users.update_one({"_id": user["_id"], "$or":[{"google":sub},{"google":{"$exists":False}}]},
-                                            {"$set":{"google":sub, "email":claims["email"]}})
-            except DuplicateKeyError:
-                abort(409, "That Google ID already belongs to another account.")
-            if not matched.matched_count:
-                abort(409, "Account changed. Reload to continue.")
-            return sign_in(database().users.find_one({"_id": user["_id"]}))
         try:
             user = database().users.find_one_and_update({"google": sub},
                      {"$set":{"email":claims["email"]}, "$setOnInsert":{"version":0}},
@@ -303,16 +250,11 @@ def account():
         except DuplicateKeyError:
             user = database().users.find_one({"google": sub})
         return sign_in(user)
-    if action == "addPassword":
-        login, password = credentials(body, True)
-        try:
-            changed = database().users.update_one({"_id":user["_id"], "password":{"$exists":False}},
-                        {"$set":{"login":login,"password":new_password(password)}})
-        except DuplicateKeyError:
-            abort(409, "This login ID is unavailable.")
-        if not changed.matched_count:
-            abort(409, "A password is already configured.")
-        return sign_in(database().users.find_one({"_id":user["_id"]}))
+    if action not in ("logout", "change", "import"):
+        abort(400, "Unknown action.")
+    user = logged_in()
+    if not user or body.get("account") != str(user["_id"]):
+        abort(401, "Account changed or session expired. Sign in again.")
     if action == "logout":
         database().sessions.delete_one({"_id":digest(request.cookies[COOKIE])})
         response = jsonify(ok=True)
