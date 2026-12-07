@@ -134,6 +134,7 @@ def apply_change(progress, field, ident, value, merge=False):
         if type(value) is not int or not 1 <= value <= 1440:
             abort(400, "Enter 1 to 1440 minutes.")
         progress.setdefault("minutes", {})[ident] = value
+        progress.setdefault("loggedAt", {})[ident] = utc().isoformat()
     elif field in ("revision", "notes"):
         if field == "revision" and (not isinstance(value, str) or value not in REVISION):
             abort(400, "Invalid revisit choice.")

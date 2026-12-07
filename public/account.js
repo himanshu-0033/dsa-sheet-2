@@ -14,7 +14,7 @@ async function api(body) {
   return payload;
 }
 function unpack(data) {
-  return {minutes:data.minutes || {}, done:new Set(data.done), saved:new Set(data.saved), revision:data.revision || {}, notes:data.notes || {}};
+  return {loggedAt:data.loggedAt || {}, minutes:data.minutes || {}, done:new Set(data.done), saved:new Set(data.saved), revision:data.revision || {}, notes:data.notes || {}};
 }
 function showSync(message, retry=false) {
   el('syncText').textContent=message;
@@ -43,6 +43,7 @@ async function flush() {
     const changed=!sameIds(state.done, remote.done) || !sameIds(state.saved, remote.saved) ||
       JSON.stringify(state.revision)!==JSON.stringify(remote.revision);
     state=unpack(remote);
+    if(location.hash==='#profile') drawDashboard();
     if(changed) render();
     if(view==='roadmap' && document.activeElement!==el('studyNote')) el('studyNote').value=state.notes[currentStep[0]] || '';
     showSync('Saved to account');
@@ -60,6 +61,7 @@ async function refreshProgress() {
     if (version!==cloud.refreshKey || cloud.pending.length) return;
     if (data.user?.id!==cloud.user.id) { location.reload(); return; }
     state=unpack(data.progress);
+    if(location.hash==='#profile') drawDashboard();
     render();
     if(view==='roadmap' && document.activeElement!==el('studyNote')) el('studyNote').value=state.notes[currentStep[0]] || '';
     showSync('Saved to account');
@@ -148,21 +150,40 @@ el('importFile').onchange=async e=>{
 el('importLocal').onclick=async()=>{
   try {await importData(readLegacy());} catch(error){el('accountMessage').textContent=error.message;}
 };
-function showProfile() {
+function drawDashboard() {
   const solved=catalog.filter(p=>state.done.has(p.id));
   const timed=solved.filter(p=>state.minutes[p.id]>0);
   const sum=items=>items.reduce((n,p)=>n+state.minutes[p.id],0);
   const total=sum(timed);
+  const metric=(label,value)=>'<div><small>'+label+'</small><strong>'+value+'</strong></div>';
   const rows=Object.entries(difficultyStars).map(([level,stars])=>{
     const count=solved.filter(p=>p.difficulty===level).length;
     const available=catalog.filter(p=>p.difficulty===level).length;
     const samples=timed.filter(p=>p.difficulty===level);
     const average=samples.length ? (sum(samples)/samples.length).toFixed(1)+' min average' : 'No timed solves';
-    return '<div class="statrow"><strong>'+level+' '+ '&#9733;'.repeat(stars)+'</strong><span>'+count+' / '+available+' solved</span><progress aria-label="'+level+' progress" max="'+available+'" value="'+count+'"></progress><small>'+average+'</small></div>';
+    return '<div class="statrow"><strong>'+level+' '+ '&#9733;'.repeat(stars)+'</strong><span>'+count+' / '+available+'</span><progress aria-label="'+level+' progress" max="'+available+'" value="'+count+'"></progress><small>'+average+'</small></div>';
   }).join('');
-  el('analytics').innerHTML='<h3>Practice progress</h3><p>'+solved.length+' of '+catalog.length+' solved</p>'+rows+'<h3>Solve time</h3><p>'+total+' min logged across '+timed.length+' timed solves</p><p>'+(total ? (timed.length*60/total).toFixed(1)+' questions per hour' : 'Log solve time when completing a question to see your speed.')+'</p>';
-  el('accountDialog').showModal();
+  const days=Array.from({length:7},(_,i)=>{
+    const date=new Date();date.setDate(date.getDate()-6+i);
+    const minutes=sum(timed.filter(p=>new Date(state.loggedAt[p.id]).toDateString()===date.toDateString()));
+    return {label:date.toLocaleDateString(undefined,{weekday:'short'}),minutes};
+  });
+  const peak=Math.max(1,...days.map(d=>d.minutes));
+  const bars=days.map(d=>'<div class="day"><span>'+d.minutes+'</span><div class="track"><i style="height:'+100*d.minutes/peak+'%"></i></div><small>'+d.label+'</small></div>').join('');
+  el('analytics').innerHTML='<div class="dashMetrics">'+metric('Questions solved',solved.length+' / '+catalog.length)+metric('Logged solve time',total+' min')+metric('Solving speed',total?(timed.length*60/total).toFixed(1)+' / hr':'&mdash;')+'</div><div class="dashGrid"><section><h2>Daily solve time</h2><p>Minutes logged · Last 7 days</p><div class="weekChart">'+bars+'</div></section><section><h2>Progress by difficulty</h2>'+rows+'</section></div>';
 }
+function syncDashboard() {
+  const open=location.hash==='#profile';
+  el('dashboard').hidden=!open;
+  el('practiceContent').hidden=open;
+  if(open){drawDashboard();el('crumb').textContent='Profile';}
+  else {render();}
+}
+function showProfile(){location.hash='profile';}
+window.addEventListener('hashchange',()=>{if(cloud.user?.name) syncDashboard();});
+document.querySelectorAll('[data-view]').forEach(button=>button.addEventListener('click',()=>{
+  if(location.hash==='#profile') location.hash='';
+}));
 el('manageAccount').onclick=showProfile;
 el('openProfile').onclick=showProfile;
 el('nameDialog').oncancel=e=>e.preventDefault();
@@ -185,7 +206,7 @@ el('timeForm').onsubmit=e=>{
   queueChange('minutes',timingId,minutes);
   el('timeDialog').close();
 };
-el('closeAccount').onclick=()=>el('accountDialog').close();
+
 el('reloadAuth').onclick=()=>location.reload();
 async function boot() {
   try {
@@ -201,6 +222,7 @@ async function boot() {
       el('profileName').textContent=label;
       el('profileInitial').textContent=label.charAt(0).toUpperCase();
       el('accountName').textContent=label;
+      syncDashboard();
       try {
         const old=readLegacy();
         el('importLocal').hidden=!(old.done.length || old.saved.length || Object.keys(old.revision || {}).length || Object.keys(old.notes).length);
