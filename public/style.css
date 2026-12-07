@@ -147,8 +147,11 @@ body:has(#authPanel:not([hidden])) {
 .profileLinks a:hover, .profileLinks a:focus-visible { color: white; background: #292526; }
 .profileLinks svg { width: 22px; height: 22px; fill: currentColor; }
 
-.profileIdentity, #renameForm { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.sheetHeading, #renameForm { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
 #accountName { overflow-wrap: anywhere; }
-.profileIdentity button, #renameForm button, #profileInput { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 7px; padding: 8px 12px; }
+.sheetHeading button, #renameForm button, #profileInput { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 7px; padding: 8px 12px; }
 #profileInput { max-width: 100%; }
 #renameForm[hidden], #renameStatus:empty { display: none; }
+
+.sheetHeading h1 { min-width: 0; overflow-wrap: anywhere; margin: 0; }
+.sheetHeading { margin-bottom: 8px; }
