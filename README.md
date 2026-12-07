@@ -13,7 +13,7 @@ A web app by **[Himanshu Malik](https://github.com/himanshu-0033)** for working 
 | Practice sheet | Search by topic or problem, open its original platform, and mark it complete with one click. |
 | Study roadmap | Choose a pattern, read its cue, draw up to ten fresh problems, and keep a revision note. |
 | Bookmarks and completed | Return to saved problems or review work you have already finished. |
-| Profile dashboard | See overall completion and the share of solved questions at each difficulty. Time averages and solving speed use previously logged durations. Checking a question today records completion only. |
+| Profile dashboard | See daily completion counts for the last seven days, overall completion, and the share of solved questions at each difficulty. Time averages and solving speed use previously logged durations. Checking a question today records completion only. |
 
 ![Practice dashboard with a sample difficulty distribution and historical timing data](docs/images/dashboard.png)
 

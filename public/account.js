@@ -14,7 +14,7 @@ async function api(body) {
   return payload;
 }
 function unpack(data) {
-  return {loggedAt:data.loggedAt || {}, minutes:data.minutes || {}, done:new Set(data.done), saved:new Set(data.saved), revision:data.revision || {}, notes:data.notes || {}};
+  return {completedAt:data.completedAt || {}, minutes:data.minutes || {}, done:new Set(data.done), saved:new Set(data.saved), revision:data.revision || {}, notes:data.notes || {}};
 }
 function showSync(message, retry=false) {
   el('syncText').textContent=message;
@@ -193,8 +193,18 @@ function drawDashboard() {
     }
     return '<div class="statrow"><strong><i class="legendDot" style="background:'+colors[level]+'"></i>'+level+' '+ '&#9733;'.repeat(stars)+'</strong><span>'+count+' / '+available+'</span><small>'+average+'</small></div>';
   }).join('');
+  const days=Array.from({length:7},(_,index)=>{
+    const date=new Date();
+    date.setDate(date.getDate()-6+index);
+    const count=solved.filter(p=>new Date(state.completedAt[p.id]).toDateString()===date.toDateString()).length;
+    return {label:date.toLocaleDateString(undefined,{weekday:'short'}),count};
+  });
+  const peak=Math.max(1,...days.map(day=>day.count));
+  const points=days.map((day,i)=>({...day,x:30+i*52,y:142-105*day.count/peak}));
+  const labels=points.map(p=>'<circle cx="'+p.x+'" cy="'+p.y+'" r="4" fill="#ff996b"/><text x="'+p.x+'" y="'+(p.y-10)+'">'+p.count+'</text><text x="'+p.x+'" y="170">'+p.label+'</text>').join('');
+  const chart='<svg class="solveTrend" viewBox="0 0 372 184" role="img" aria-label="'+days.map(d=>d.label+' '+d.count+' solved').join(', ')+'"><path d="M30 37H342 M30 90H342 M30 142H342" stroke="#424348"/><polyline fill="none" stroke="#ff996b" stroke-width="3" points="'+points.map(p=>p.x+','+p.y).join(' ')+'"/>'+labels+'</svg>';
   const pie=slices.length ? '<div class="difficultyPie" role="img" aria-label="Solved question distribution by difficulty" style="background:conic-gradient('+slices.join(',')+')"></div>' : '<div class="emptyPie">No solves yet</div>';
-  el('analytics').innerHTML='<div class="dashMetrics">'+metric('Questions solved',solved.length+' / '+catalog.length)+metric('Logged solve time',total+' min')+metric('Solving speed',total?(timed.length*60/total).toFixed(1)+' / hr':'&mdash;')+'</div><div class="dashGrid"><section><h2>Solved by difficulty</h2>'+pie+rows+'</section></div>';
+  el('analytics').innerHTML='<div class="dashMetrics">'+metric('Questions solved',solved.length+' / '+catalog.length)+metric('Logged solve time',total+' min')+metric('Solving speed',total?(timed.length*60/total).toFixed(1)+' / hr':'&mdash;')+'</div><div class="dashGrid"><section><h2>Daily solves</h2><p>Questions completed in the last 7 days</p>'+chart+'</section><section><h2>Solved by difficulty</h2>'+pie+rows+'</section></div>';
 }
 function syncDashboard() {
   const open=location.hash==='#profile';

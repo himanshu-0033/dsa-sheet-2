@@ -128,8 +128,12 @@ def apply_change(progress, field, ident, value, merge=False):
         current = progress[field]
         if value and ident not in current:
             current.append(ident)
+            if field == "done" and not merge:
+                progress.setdefault("completedAt", {})[ident] = utc().isoformat()
         elif not value and ident in current:
             current.remove(ident)
+            if field == "done":
+                progress.get("completedAt", {}).pop(ident, None)
     elif field == "minutes":
         if type(value) is not int or not 1 <= value <= 1440:
             abort(400, "Enter 1 to 1440 minutes.")
@@ -164,7 +168,7 @@ def merge_backup(progress, backup):
                 if isinstance(ident, str) and ident not in IDS:
                     skipped.add(ident)
                     continue
-                apply_change(progress, field, ident, True)
+                apply_change(progress, field, ident, True, merge=True)
         else:
             if not isinstance(values, dict):
                 abort(400, "Invalid backup fields.")

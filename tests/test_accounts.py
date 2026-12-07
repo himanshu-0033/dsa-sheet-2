@@ -56,7 +56,9 @@ class Accounts(unittest.TestCase):
         self.assertIsNone(self.browser.get("/api/index").json["user"])
         other_device = service.app.test_client()
         r = self.google(other_device, self.subject)
-        self.assertEqual(r.json["progress"], {"done":[self.question],"saved":[self.question],
+        progress = r.json["progress"]
+        self.assertIn(self.question, progress.pop("completedAt"))
+        self.assertEqual(progress, {"done":[self.question],"saved":[self.question],
                          "revision":{self.question:"revisit"},"notes":{"Arrays":"Try a small array"}})
 
     def test_import_is_private_additive_and_repeatable(self):
