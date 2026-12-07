@@ -1,6 +1,6 @@
 # DSA Desk
 
-**Project owner and contributor:** [Himanshu Malik (@himanshu-0033)](https://github.com/himanshu-0033) · [View contributions](https://github.com/himanshu-0033/dsa-sheet-2/commits/main/?author=himanshu-0033)
+**Project owner and contributor:** [Himanshu Malik (@himanshu-0033)](https://github.com/himanshu-0033) · [LinkedIn](https://www.linkedin.com/in/himanshu-malik-a3aa0331a/) · [View contributions](https://github.com/himanshu-0033/dsa-sheet-2/commits/main/?author=himanshu-0033)
 
 A web app for working through **682 data structures and algorithms problems across 21 topics**. Open a problem on LeetCode or GeeksforGeeks, solve it there, then check it off in your sheet. Bookmarks, revision choices, and roadmap notes follow your account across devices.
 
