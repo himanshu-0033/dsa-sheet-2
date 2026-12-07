@@ -280,6 +280,7 @@ byId('topics').addEventListener('change', event => {
   const id = event.target.dataset.done;
   if (!id) return;
   updateState('done', id, event.target.checked);
+  if(event.target.checked) askMinutes(id);
   render();
   byId('p' + id)?.focus({preventScroll:true});
 });

@@ -14,7 +14,7 @@ async function api(body) {
   return payload;
 }
 function unpack(data) {
-  return {done:new Set(data.done), saved:new Set(data.saved), revision:data.revision || {}, notes:data.notes || {}};
+  return {minutes:data.minutes || {}, done:new Set(data.done), saved:new Set(data.saved), revision:data.revision || {}, notes:data.notes || {}};
 }
 function showSync(message, retry=false) {
   el('syncText').textContent=message;
@@ -148,7 +148,43 @@ el('importFile').onchange=async e=>{
 el('importLocal').onclick=async()=>{
   try {await importData(readLegacy());} catch(error){el('accountMessage').textContent=error.message;}
 };
-el('manageAccount').onclick=()=>el('accountDialog').showModal();
+function showProfile() {
+  const solved=catalog.filter(p=>state.done.has(p.id));
+  const timed=solved.filter(p=>state.minutes[p.id]>0);
+  const sum=items=>items.reduce((n,p)=>n+state.minutes[p.id],0);
+  const total=sum(timed);
+  const rows=Object.entries(difficultyStars).map(([level,stars])=>{
+    const count=solved.filter(p=>p.difficulty===level).length;
+    const available=catalog.filter(p=>p.difficulty===level).length;
+    const samples=timed.filter(p=>p.difficulty===level);
+    const average=samples.length ? (sum(samples)/samples.length).toFixed(1)+' min average' : 'No timed solves';
+    return '<div class="statrow"><strong>'+level+' '+ '&#9733;'.repeat(stars)+'</strong><span>'+count+' / '+available+' solved</span><progress aria-label="'+level+' progress" max="'+available+'" value="'+count+'"></progress><small>'+average+'</small></div>';
+  }).join('');
+  el('analytics').innerHTML='<h3>Practice progress</h3><p>'+solved.length+' of '+catalog.length+' solved</p>'+rows+'<h3>Solve time</h3><p>'+total+' min logged across '+timed.length+' timed solves</p><p>'+(total ? (timed.length*60/total).toFixed(1)+' questions per hour' : 'Log solve time when completing a question to see your speed.')+'</p>';
+  el('accountDialog').showModal();
+}
+el('manageAccount').onclick=showProfile;
+el('openProfile').onclick=showProfile;
+el('nameDialog').oncancel=e=>e.preventDefault();
+el('nameForm').onsubmit=async e=>{
+  e.preventDefault();
+  try {await api({action:'profile',name:el('displayName').value});location.reload();}
+  catch(error){el('nameMessage').textContent=error.message;}
+};
+let timingId;
+function askMinutes(id){
+  timingId=id;
+  el('minutesInput').value=state.minutes[id] || '';
+  el('timeDialog').showModal();
+}
+el('skipTime').onclick=()=>el('timeDialog').close();
+el('timeForm').onsubmit=e=>{
+  e.preventDefault();
+  const minutes=Number(el('minutesInput').value);
+  state.minutes[timingId]=minutes;
+  queueChange('minutes',timingId,minutes);
+  el('timeDialog').close();
+};
 el('closeAccount').onclick=()=>el('accountDialog').close();
 el('reloadAuth').onclick=()=>location.reload();
 async function boot() {
@@ -156,6 +192,7 @@ async function boot() {
     const data=await api();
     cloud.user=data.user;cloud.googleId=data.googleClientId;cloud.nonce=data.nonce;
     if (cloud.user) {
+      if (!cloud.user.name) {el("authPanel").hidden=true;el("nameDialog").showModal();return;}
       state=unpack(data.progress);
       await start();
       const label=cloud.user.name;

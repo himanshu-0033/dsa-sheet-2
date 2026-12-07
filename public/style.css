@@ -30,3 +30,7 @@ body:not(.signed-in)>aside, body:not(.signed-in)>main,[hidden]{display:none!impo
 .authbox button,.accountbar button{border:1px solid #535357;border-radius:7px;padding:7px 12px;background:#302d2c;color:var(--text);margin:3px}
 .authbox .primary{background:var(--orange);color:#211810}.authbox a{color:var(--orange);text-decoration:underline;cursor:pointer}.authbox .close{float:right}
 dialog::backdrop{background:#000b}.accountbar{display:flex;align-items:center;justify-content:flex-end;gap:7px;margin-bottom:10px;color:var(--dim);font-size:.85rem}#googleSign{margin-top:12px}#profileName{overflow-wrap:anywhere}
+#authPanel{border-top:3px solid #ff9664;padding:clamp(24px,5vw,48px);max-width:440px;background:linear-gradient(145deg,#29211f,#191a1e 60%)}
+#authPanel h1{letter-spacing:-.045em;margin-bottom:8px}#googleSign{margin-top:24px}
+#openProfile{width:100%;text-align:left;color:inherit;background:transparent;cursor:pointer}#profileName{overflow-wrap:anywhere}
+#accountDialog{width:min(94vw,520px);max-height:85vh;overflow:auto}.statrow{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:10px 0;border-bottom:1px solid #39383a}.statrow progress{width:100%;align-self:center;accent-color:#ff9664}.statrow small{color:var(--dim)}.authbox input{padding:.65rem;border-radius:6px}

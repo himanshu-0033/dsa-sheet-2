@@ -84,7 +84,7 @@ def empty_progress():
 
 
 def public_user(user):
-    return {"id": str(user["_id"]), "name": user["email"]}
+    return {"id": str(user["_id"]), "name": user.get("displayName", "")}
 
 
 def user_payload(user):
@@ -130,6 +130,10 @@ def apply_change(progress, field, ident, value, merge=False):
             current.append(ident)
         elif not value and ident in current:
             current.remove(ident)
+    elif field == "minutes":
+        if type(value) is not int or not 1 <= value <= 1440:
+            abort(400, "Enter 1 to 1440 minutes.")
+        progress.setdefault("minutes", {})[ident] = value
     elif field in ("revision", "notes"):
         if field == "revision" and (not isinstance(value, str) or value not in REVISION):
             abort(400, "Invalid revisit choice.")
@@ -252,11 +256,17 @@ def account():
         except DuplicateKeyError:
             user = database().users.find_one({"google": sub})
         return sign_in(user)
-    if action not in ("logout", "change", "import"):
+    if action not in ("profile", "logout", "change", "import"):
         abort(400, "Unknown action.")
     user = logged_in()
     if not user or body.get("account") != str(user["_id"]):
         abort(401, "Account changed or session expired. Sign in again.")
+    if action == "profile":
+        name = body.get("name")
+        if not isinstance(name, str) or not 1 <= len(name.strip()) <= 50:
+            abort(400, "Enter a name between 1 and 50 characters.")
+        database().users.update_one({"_id": user["_id"]}, {"$set": {"displayName": name.strip()}})
+        return jsonify(name=name.strip())
     if action == "logout":
         database().sessions.delete_one({"_id":digest(request.cookies[COOKIE])})
         response = jsonify(ok=True)
