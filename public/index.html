@@ -12,7 +12,9 @@
 <link rel="stylesheet" href="style.css"><script defer src="app.js"></script><script defer src="account.js"></script>
 </head>
 <body>
-<section id="authPanel" aria-labelledby="authHeading">
+<div id="sessionLoading"><p id="sessionStatus" role="status">Loading your workspace…</p><button id="reloadAuth" hidden>Retry</button></div>
+<noscript><p>Enable JavaScript to sign in, or <a href="/preview.html">browse the public practice sheet</a>.</p></noscript>
+<section hidden id="authPanel" aria-labelledby="authHeading">
   <video id="loginFilm" muted loop playsinline preload="none" aria-hidden="true"></video>
   <div class="loginPhoto" aria-hidden="true"></div>
   <div class="loginPane">
@@ -23,7 +25,6 @@
       <div id="googleSign"></div>
       <p><a href="/preview.html">Explore the practice sheet</a> &middot; <a href="/preview.html#about">About</a> &middot; <a href="/privacy.html">Privacy policy</a></p>
       <p id="authMessage" role="status"></p>
-      <button id="reloadAuth" hidden>Retry</button>
     </div>
   </div>
 </section>

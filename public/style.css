@@ -79,3 +79,4 @@ dialog::backdrop{background:#000b}.accountbar{display:flex;align-items:center;ju
 #authPanel .loginForm input,#authPanel #submitCredentials{width:100%;box-sizing:border-box}
 
 @media(max-width:700px){#authPanel .loginPhoto{border-radius:18px 18px 0 0}#authPanel .loginPane{border-radius:0 0 18px 18px}}
+#sessionLoading{min-height:100svh;display:grid;place-content:center;justify-items:center;color:var(--dim)}

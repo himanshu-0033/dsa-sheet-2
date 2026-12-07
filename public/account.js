@@ -241,7 +241,16 @@ async function boot() {
       document.body.classList.add('signed-in');
       el('authPanel').hidden=true;
       showSync('Saved to account');
-    } else {startLoginMotion();googleButton();}
-  } catch(error) {el('authMessage').textContent=error.message;el('reloadAuth').hidden=false;}
+    } else {
+      el('authPanel').hidden=false;
+      startLoginMotion();
+      googleButton();
+    }
+    el('sessionLoading').hidden=true;
+  } catch(error) {
+    el('authPanel').hidden=true;
+    el('sessionStatus').textContent=error.message;
+    el('reloadAuth').hidden=false;
+  }
 }
 boot();
