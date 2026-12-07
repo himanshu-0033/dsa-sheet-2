@@ -299,6 +299,15 @@ document.querySelectorAll('[data-view]').forEach(button => button.addEventListen
 }));
 byId('revisionFilter').addEventListener('change', render);
 byId('search').addEventListener('input', render);
+document.addEventListener('keydown', event => {
+  if (event.key !== '/' || event.ctrlKey || event.altKey || event.metaKey || event.defaultPrevented) return;
+  if (event.target.isContentEditable || event.target.closest('input, textarea, select, dialog')) return;
+  const search = byId('search');
+  if (!search.getClientRects().length) return;
+  event.preventDefault();
+  search.focus();
+});
+
 async function start() {
   const response = await fetch('catalog.json');
   if (!response.ok) throw Error('Catalog unavailable');
