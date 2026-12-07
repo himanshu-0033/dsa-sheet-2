@@ -219,21 +219,6 @@ document.querySelectorAll('[data-view]').forEach(button=>button.addEventListener
 }));
 el('manageAccount').onclick=showProfile;
 el('openProfile').onclick=showProfile;
-let timingId;
-function askMinutes(id){
-  timingId=id;
-  el('minutesInput').value=state.minutes[id] || '';
-  el('timeDialog').showModal();
-}
-el('skipTime').onclick=()=>el('timeDialog').close();
-el('timeForm').onsubmit=e=>{
-  e.preventDefault();
-  const minutes=Number(el('minutesInput').value);
-  state.minutes[timingId]=minutes;
-  queueChange('minutes',timingId,minutes);
-  el('timeDialog').close();
-};
-
 el('reloadAuth').onclick=()=>location.reload();
 async function boot() {
   try {
