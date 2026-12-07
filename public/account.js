@@ -251,6 +251,50 @@ function renderIdentity() {
   el('profileInitial').textContent=label.charAt(0).toUpperCase();
   el('accountName').textContent=label;
 }
+function renderPhoto() {
+  const photo=cloud.user.photo;
+  for (const id of ['sheetPhoto','sidebarPhoto']) {
+    const img=el(id);
+    if (photo) img.src=photo;
+    img.hidden=!photo;
+  }
+  el('profileInitial').hidden=Boolean(photo);
+  el('choosePhoto').textContent=photo?'Change photo':'Upload photo';
+}
+el('choosePhoto').onclick=()=>el('photoFile').click();
+el('photoFile').onchange=async event=>{
+  const file=event.target.files[0];
+  event.target.value='';
+  if (!file) return;
+  const status=el('photoStatus');
+  if (!['image/jpeg','image/png','image/webp'].includes(file.type) || file.size>10*1024*1024) {
+    status.textContent='Choose a JPG, PNG or WebP image up to 10 MB.';
+    return;
+  }
+  el('choosePhoto').disabled=true;
+  status.textContent='Saving photo...';
+  const url=URL.createObjectURL(file);
+  try {
+    const image=new Image();
+    image.src=url;
+    await image.decode().catch(()=>{throw new Error('This image could not be opened.');});
+    const side=Math.min(image.naturalWidth,image.naturalHeight);
+    const canvas=document.createElement('canvas');
+    canvas.width=canvas.height=96;
+    const ctx=canvas.getContext('2d');
+    ctx.drawImage(image,(image.naturalWidth-side)/2,(image.naturalHeight-side)/2,side,side,0,0,96,96);
+    const bytes=ctx.getImageData(0,0,96,96).data;
+    const result=await api({action:'photo',pixels:btoa(String.fromCharCode(...bytes))});
+    cloud.user.photo=result.photo;
+    renderPhoto();
+    status.textContent='Profile photo saved.';
+  } catch(error) {
+    status.textContent=error.message;
+  } finally {
+    URL.revokeObjectURL(url);
+    el('choosePhoto').disabled=false;
+  }
+};
 function toggleNameEditor(open) {
   el('renameForm').hidden=!open;
   el('editName').setAttribute('aria-expanded', String(open));
@@ -288,6 +332,7 @@ async function boot() {
       state=unpack(data.progress);
       await start();
       renderIdentity();
+      renderPhoto();
       syncDashboard();
       try {
         const old=readLegacy();

@@ -155,3 +155,7 @@ body:has(#authPanel:not([hidden])) {
 
 .sheetHeading h1 { min-width: 0; overflow-wrap: anywhere; margin: 0; }
 .sheetHeading { margin-bottom: 8px; }
+
+.accountPhoto { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; flex: none; }
+.sheetHeading .accountPhoto { width: 48px; height: 48px; }
+#photoStatus:empty { display: none; }

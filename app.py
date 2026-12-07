@@ -1,3 +1,7 @@
+import base64
+import binascii
+import struct
+import zlib
 import hashlib
 import json
 import os
@@ -87,9 +91,34 @@ def empty_progress():
 
 
 def public_user(user):
-    if "deskLogin" in user:
-        return {"id": str(user["_id"]), "name": user["displayName"]}
-    return {"id": str(user["_id"]), "email": user["email"], "name": user.get("displayName", "")}
+    profile = {"id": str(user["_id"]), "name": user.get("displayName", "")}
+    if "email" in user:
+        profile["email"] = user["email"]
+    if user.get("photo"):
+        profile["photo"] = user["photo"]
+    return profile
+
+
+def profile_png(encoded):
+    # The browser crops to 96 x 96 RGBA pixels. Build a PNG using only those pixels.
+    size = 96
+    stride = size * 4
+    if not isinstance(encoded, str) or len(encoded) != size * stride * 4 // 3:
+        abort(400, "Invalid profile picture.")
+    try:
+        pixels = base64.b64decode(encoded, validate=True)
+    except (ValueError, binascii.Error):
+        abort(400, "Invalid profile picture.")
+    if len(pixels) != size * stride:
+        abort(400, "Invalid profile picture.")
+
+    def chunk(kind, data):
+        return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
+
+    rows = b"".join(b"\x00" + pixels[i:i + stride] for i in range(0, len(pixels), stride))
+    header = struct.pack(">IIBBBBB", size, size, 8, 6, 0, 0, 0)
+    png = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", header) + chunk(b"IDAT", zlib.compress(rows)) + chunk(b"IEND", b"")
+    return "data:image/png;base64," + base64.b64encode(png).decode("ascii")
 
 
 def user_payload(user):
@@ -291,11 +320,15 @@ def account():
         except DuplicateKeyError:
             user = database().users.find_one({"google": sub})
         return sign_in(user)
-    if action not in ("rename", "logout", "change", "import"):
+    if action not in ("photo", "rename", "logout", "change", "import"):
         abort(400, "Unknown action.")
     user = logged_in()
     if not user or body.get("account") != str(user["_id"]):
         abort(401, "Account changed or session expired. Sign in again.")
+    if action == "photo":
+        photo = profile_png(body.get("pixels"))
+        database().users.update_one({"_id": user["_id"]}, {"$set": {"photo": photo}})
+        return jsonify(photo=photo)
     if action == "rename":
         name = body.get("name")
         if not isinstance(name, str) or not 1 <= len(name.strip()) <= 50:
