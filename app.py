@@ -1,6 +1,7 @@
 import hashlib
 import json
 import os
+import re
 import secrets
 import time
 from datetime import datetime, timedelta, timezone
@@ -13,6 +14,7 @@ from google.auth.transport.requests import Request as GoogleRequest
 from google.oauth2 import id_token
 from pymongo import MongoClient
 from pymongo.errors import DuplicateKeyError, PyMongoError
+from werkzeug.security import check_password_hash, generate_password_hash
 from werkzeug.exceptions import HTTPException
 
 app = Flask(__name__, static_folder="public", static_url_path="")
@@ -39,6 +41,7 @@ def database():
         abort(503, "Account storage is not configured.")
     db = MongoClient(uri, serverSelectionTimeoutMS=6000, maxPoolSize=8)[os.getenv("MONGODB_DB", "dsa_sheet_2")]
     db.users.create_index("google", unique=True, sparse=True)
+    db.users.create_index("deskLogin", unique=True, sparse=True)
     db.sessions.create_index("expires", expireAfterSeconds=0)
     db.limits.create_index("expires", expireAfterSeconds=0)
     return db
@@ -75,7 +78,7 @@ def logged_in():
     token = request.cookies.get(COOKIE, "")
     if len(token) != 43:
         return None
-    session = database().sessions.find_one({"_id": digest(token), "provider": "google", "expires": {"$gt": utc()}})
+    session = database().sessions.find_one({"_id": digest(token), "provider": {"$in": ["google", "desk-password"]}, "expires": {"$gt": utc()}})
     return database().users.find_one({"_id": session["user"]}) if session else None
 
 
@@ -84,6 +87,8 @@ def empty_progress():
 
 
 def public_user(user):
+    if "deskLogin" in user:
+        return {"id": str(user["_id"]), "name": user["displayName"]}
     return {"id": str(user["_id"]), "email": user["email"]}
 
 
@@ -238,11 +243,36 @@ def account():
     if not isinstance(body, dict):
         abort(400, "Invalid request.")
     action = body.get("action")
-    if action == "google":
+    if action in ("google", "register", "login"):
         ip = request.remote_addr or ""
         if os.getenv("VERCEL"):
             ip = request.headers.get("x-vercel-forwarded-for", ip).split(",")[0]
         limit("auth", ip, 45)
+    if action in ("register", "login"):
+        login = body.get("loginId")
+        password = body.get("password")
+        if not isinstance(login, str) or not re.fullmatch(r"[a-z0-9_.-]{3,40}", login.strip().lower()):
+            abort(400, "Use 3-40 letters, numbers, dots, dashes or underscores for your login ID.")
+        login = login.strip().lower()
+        if not isinstance(password, str) or not 12 <= len(password) <= 128:
+            abort(400, "Use a password with 12-128 characters.")
+        limit("password", login, 25)
+        if action == "register":
+            name = body.get("name")
+            if not isinstance(name, str) or not 1 <= len(name.strip()) <= 50:
+                abort(400, "Enter your name (up to 50 characters).")
+            user = {"deskLogin": login, "passwordHash": generate_password_hash(password),
+                    "displayName": name.strip(), "version": 0}
+            try:
+                database().users.insert_one(user)
+            except DuplicateKeyError:
+                abort(409, "Choose a different login ID.")
+        else:
+            user = database().users.find_one({"deskLogin": login})
+            if not user or not check_password_hash(user["passwordHash"], password):
+                abort(401, "Incorrect login ID or password.")
+        return sign_in(user, "desk-password")
+    if action == "google":
         client_id = os.getenv("GOOGLE_CLIENT_ID")
         if not client_id:
             abort(503, "Google sign-in is not configured.")

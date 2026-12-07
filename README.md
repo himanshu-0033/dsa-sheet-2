@@ -122,7 +122,7 @@ Open [the local workspace](http://localhost:5000) to test sign-in, or [the local
 
 ## Account data and imports
 
-Google verifies identity. Flask checks the token and sign-in nonce and issues an HTTP-only session cookie. The verified email appears in the private workspace. A stable Google identifier keeps progress attached to the same account when its email changes. The [privacy policy](https://himanshumalik0033.tech/privacy.html) explains storage and deletion requests.
+Login ID accounts use a full name and a salted password hash. Google accounts use a separate workspace. For Google sign-in, Google verifies identity. Flask checks the token and sign-in nonce and issues an HTTP-only session cookie. The verified email appears in the private workspace. A stable Google identifier keeps progress attached to the same account when its email changes. The [privacy policy](https://himanshumalik0033.tech/privacy.html) explains storage and deletion requests.
 
 To bring progress from the original browser-based sheet, open **My account → Import previous progress**. Choose **Import progress from this browser** when offered. For another site address, use the export bookmark described in the import panel on the original sheet, then select the exported JSON in the new account. Imports combine bookmarks and completions and fill missing notes and revision choices. Existing entries take priority.
 

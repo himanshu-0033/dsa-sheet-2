@@ -120,7 +120,7 @@ body:has(#authPanel:not([hidden])) {
   border: 1px solid #433731;
   border-radius: 22px;
   isolation: auto;
-  background: linear-gradient(155deg, #32221d, #111012 80%);
+  background: radial-gradient(ellipse at top right, #332019, #101012 65%);
 }
 #authPanel .loginPhoto { border-radius: 15px; }
 #authPanel .loginPane { background: transparent; }
@@ -134,4 +134,9 @@ body:has(#authPanel:not([hidden])) {
     border-radius: 18px;
   }
   #authPanel .loginPhoto { border-radius: 13px 13px 0 0; }
+}
+
+#credentials [hidden] { display: none; }
+@media (max-width: 700px) {
+  #credentials input { font-size: 16px; }
 }

@@ -90,6 +90,28 @@ async function authenticate(body, message) {
 el('logout').onclick=async()=>{
   if(canManage()) await authenticate({action:'logout'},el('accountMessage'));
 };
+let creatingAccount=true;
+el('switchMode').onclick=()=>{
+  creatingAccount=!creatingAccount;
+  el('signupName').hidden=!creatingAccount;
+  el('newName').required=creatingAccount;
+  el('deskPassword').autocomplete=creatingAccount?'new-password':'current-password';
+  el('deskPassword').value='';
+  el('authHeading').textContent=creatingAccount?'Create your account':'Welcome back';
+  el('submitCredentials').textContent=creatingAccount?'Create account →':'Sign in →';
+  el('switchHint').textContent=creatingAccount?'Already have an account?':'New to DSA Desk?';
+  el('switchMode').textContent=creatingAccount?'Sign in':'Create account';
+  el('authMessage').textContent='';
+};
+el('credentials').onsubmit=async event=>{
+  event.preventDefault();
+  el('submitCredentials').disabled=true;
+  el('switchMode').disabled=true;
+  try {
+    await authenticate({action:creatingAccount?'register':'login',loginId:el('deskId').value,
+      name:el('newName').value,password:el('deskPassword').value},el('authMessage'));
+  } finally {el('submitCredentials').disabled=false;el('switchMode').disabled=false;}
+};
 function startLoginMotion(){
   const film=el('loginFilm'), panel=el('authPanel');
   const preference=matchMedia('(prefers-reduced-motion: reduce)');
@@ -214,7 +236,7 @@ function syncDashboard() {
   else {render();}
 }
 function showProfile(){location.hash='profile';}
-window.addEventListener('hashchange',()=>{if(cloud.user?.email) syncDashboard();});
+window.addEventListener('hashchange',()=>{if(cloud.user) syncDashboard();});
 document.querySelectorAll('[data-view]').forEach(button=>button.addEventListener('click',()=>{
   if(location.hash==='#profile') location.hash='';
 }));
@@ -228,9 +250,9 @@ async function boot() {
     if (cloud.user) {
       state=unpack(data.progress);
       await start();
-      const label=cloud.user.email;
-      el('sheetOwner').textContent="Your";
-      document.title="Your A2Z DSA Sheet";
+      const label=cloud.user.name || cloud.user.email;
+      el('sheetOwner').textContent=cloud.user.name ? label+"'s" : "Your";
+      document.title=el('sheetOwner').textContent+" A2Z DSA Sheet";
       el('profileName').textContent=label;
       el('profileInitial').textContent=label.charAt(0).toUpperCase();
       el('accountName').textContent=label;

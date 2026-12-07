@@ -20,9 +20,17 @@
   <div class="loginPane">
     <div class="brand"><span class="logo">{/}</span>DSA Desk</div>
     <div class="loginForm">
-      <h1 id="authHeading">Sign in to DSA Desk</h1>
-      <p>Your verified email identifies your private practice workspace.</p>
+      <h1 id="authHeading">Create your account</h1>
+      <p>Track your A2Z practice and pick up where you left off.</p>
       <div id="googleSign"></div>
+      <div class="authDivider">or continue with login ID</div>
+      <form id="credentials">
+        <label id="signupName">Full name<input id="newName" required maxlength="50" autocomplete="name" placeholder="Your full name"></label>
+        <label>Login ID<input id="deskId" required minlength="3" maxlength="40" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="e.g. himanshu_33"></label>
+        <label>Password<input id="deskPassword" required type="password" minlength="12" maxlength="128" autocomplete="new-password" placeholder="At least 12 characters"></label>
+        <button id="submitCredentials">Create account &rarr;</button>
+      </form>
+      <div class="authSwitch"><span id="switchHint">Already have an account?</span> <button id="switchMode">Sign in</button></div>
       <p><a href="/preview.html">Explore the practice sheet</a> &middot; <a href="/preview.html#about">About</a> &middot; <a href="/privacy.html">Privacy policy</a></p>
       <p id="authMessage" role="status"></p>
     </div>

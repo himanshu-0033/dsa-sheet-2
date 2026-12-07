@@ -74,9 +74,23 @@ class Accounts(unittest.TestCase):
         self.assertEqual(first.json["progress"]["done"],[self.question])
         self.assertEqual(self.post("import",backup={"done":[self.question],"saved":"invalid"}).status_code,400)
 
+    def test_password_account_round_trip(self):
+        credentials = {"loginId": uuid.uuid4().hex, "password": "long enough for testing"}
+        created = self.post("register", name="Desk User", **credentials)
+        self.assertEqual(created.status_code, 200, created.json)
+        self.owner = created.json["user"]["id"]
+        self.assertEqual(self.browser.get("/api/index").json["user"]["name"], "Desk User")
+        self.assertEqual(self.post("change", field="done", id=self.question, value=True).status_code, 200)
+        self.assertEqual(self.post("logout").status_code, 200)
+        self.assertEqual(self.post("register", name="Another User", **credentials).status_code, 409)
+        self.assertEqual(self.post("login", **{**credentials, "password":"wrong password"}).status_code, 401)
+        restored = self.post("login", **credentials)
+        self.assertEqual(restored.json["user"]["id"], self.owner)
+        self.assertIn(self.question, restored.json["progress"]["done"])
+
     def test_removed_sign_in_methods(self):
         self.sign_in()
-        for action in ("login", "register", "addPassword", "linkGoogle"):
+        for action in ("addPassword", "linkGoogle"):
             self.assertEqual(self.post(action).status_code, 400)
 
     def test_google_nonce_and_request_origin(self):
