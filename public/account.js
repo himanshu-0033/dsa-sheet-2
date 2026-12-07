@@ -243,6 +243,43 @@ document.querySelectorAll('[data-view]').forEach(button=>button.addEventListener
 el('manageAccount').onclick=showProfile;
 el('openProfile').onclick=showProfile;
 el('reloadAuth').onclick=()=>location.reload();
+function renderIdentity() {
+  const label=cloud.user.name || cloud.user.email;
+  el('sheetOwner').textContent=cloud.user.name ? label+"'s" : "Your";
+  document.title=el('sheetOwner').textContent+" A2Z DSA Sheet";
+  el('profileName').textContent=label;
+  el('profileInitial').textContent=label.charAt(0).toUpperCase();
+  el('accountName').textContent=label;
+}
+function toggleNameEditor(open) {
+  el('renameForm').hidden=!open;
+  el('editName').setAttribute('aria-expanded', String(open));
+  if (open) {
+    el('profileInput').value=cloud.user.name || '';
+    el('profileInput').focus();
+  } else el('editName').focus();
+}
+el('editName').onclick=()=>{
+  el('renameStatus').textContent='';
+  toggleNameEditor(el('renameForm').hidden);
+};
+el('cancelName').onclick=()=>toggleNameEditor(false);
+el('renameForm').onsubmit=async event=>{
+  event.preventDefault();
+  const controls=[el('profileInput'),el('saveName'),el('cancelName'),el('editName')];
+  const name=el('profileInput').value.trim();
+  controls.forEach(control=>control.disabled=true);
+  try {
+    const result=await api({action:'rename',name});
+    cloud.user.name=result.name;
+    renderIdentity();
+    el('renameStatus').textContent='Name saved.';
+  } catch(error) {
+    el('renameStatus').textContent=error.message;
+    return;
+  } finally { controls.forEach(control=>control.disabled=false); }
+  toggleNameEditor(false);
+};
 async function boot() {
   try {
     const data=await api();
@@ -250,12 +287,7 @@ async function boot() {
     if (cloud.user) {
       state=unpack(data.progress);
       await start();
-      const label=cloud.user.name || cloud.user.email;
-      el('sheetOwner').textContent=cloud.user.name ? label+"'s" : "Your";
-      document.title=el('sheetOwner').textContent+" A2Z DSA Sheet";
-      el('profileName').textContent=label;
-      el('profileInitial').textContent=label.charAt(0).toUpperCase();
-      el('accountName').textContent=label;
+      renderIdentity();
       syncDashboard();
       try {
         const old=readLegacy();

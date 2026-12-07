@@ -88,6 +88,15 @@ class Accounts(unittest.TestCase):
         self.assertEqual(restored.json["user"]["id"], self.owner)
         self.assertIn(self.question, restored.json["progress"]["done"])
 
+    def test_edit_display_name(self):
+        self.sign_in()
+        self.assertEqual(self.post("rename", name="  ").status_code, 400)
+        self.assertEqual(self.post("rename", account="different", name="New").status_code, 401)
+        self.assertEqual(self.post("rename", name="  New Name  ").status_code, 200)
+        user = self.browser.get("/api/index").json["user"]
+        self.assertEqual(user["name"], "New Name")
+        self.assertEqual(user["id"], self.owner)
+
     def test_removed_sign_in_methods(self):
         self.sign_in()
         for action in ("addPassword", "linkGoogle"):

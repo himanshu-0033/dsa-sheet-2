@@ -89,7 +89,7 @@ def empty_progress():
 def public_user(user):
     if "deskLogin" in user:
         return {"id": str(user["_id"]), "name": user["displayName"]}
-    return {"id": str(user["_id"]), "email": user["email"]}
+    return {"id": str(user["_id"]), "email": user["email"], "name": user.get("displayName", "")}
 
 
 def user_payload(user):
@@ -291,11 +291,17 @@ def account():
         except DuplicateKeyError:
             user = database().users.find_one({"google": sub})
         return sign_in(user)
-    if action not in ("logout", "change", "import"):
+    if action not in ("rename", "logout", "change", "import"):
         abort(400, "Unknown action.")
     user = logged_in()
     if not user or body.get("account") != str(user["_id"]):
         abort(401, "Account changed or session expired. Sign in again.")
+    if action == "rename":
+        name = body.get("name")
+        if not isinstance(name, str) or not 1 <= len(name.strip()) <= 50:
+            abort(400, "Enter a name between 1 and 50 characters.")
+        database().users.update_one({"_id": user["_id"]}, {"$set": {"displayName": name.strip()}})
+        return jsonify(name=name.strip())
     if action == "logout":
         database().sessions.delete_one({"_id":digest(request.cookies[COOKIE])})
         response = jsonify(ok=True)
