@@ -141,7 +141,8 @@ body:has(#authPanel:not([hidden])) {
   #credentials input { font-size: 16px; }
 }
 
-.profileLinks { display: flex; gap: 4px; }
+.practiceLinks { text-align: center; text-wrap: balance; }
+.profileLinks { display: flex; justify-content: center; gap: 4px; }
 .profileLinks a { display: grid; place-items: center; width: 44px; height: 44px; color: #bcb4b1; border-radius: 8px; }
 .profileLinks a:hover, .profileLinks a:focus-visible { color: white; background: #292526; }
 .profileLinks svg { width: 22px; height: 22px; fill: currentColor; }
