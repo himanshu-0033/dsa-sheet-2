@@ -196,6 +196,8 @@ async function boot() {
       state=unpack(data.progress);
       await start();
       const label=cloud.user.name;
+      el('sheetOwner').textContent=label+"'s";
+      document.title=label+"'s A2Z DSA Sheet";
       el('profileName').textContent=label;
       el('profileInitial').textContent=label.charAt(0).toUpperCase();
       el('accountName').textContent=label;
