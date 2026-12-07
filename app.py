@@ -201,6 +201,8 @@ def http_error(error):
 
 @app.errorhandler(PyMongoError)
 def db_error(error):
+    app.logger.error("MongoDB request failed: %s code=%s",
+                     type(error).__name__, getattr(error, "code", None))
     return jsonify(error="Account storage is temporarily unavailable."), 503
 
 
