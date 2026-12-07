@@ -112,6 +112,22 @@ el('credentials').onsubmit=async event=>{
       name:el('newName').value,password:el('deskPassword').value},el('authMessage'));
   } finally {el('submitCredentials').disabled=false;el('switchMode').disabled=false;}
 };
+function startLoginMotion(){
+  const film=el('loginFilm'), panel=el('authPanel'), button=el('loginMotion');
+  const preference=matchMedia('(prefers-reduced-motion: reduce)');
+  function setMotion(on){
+    panel.classList.toggle('moving',on);
+    button.textContent=on?'Pause motion':'Play motion';
+    button.setAttribute('aria-label',button.textContent);
+    if(on){
+      if(!film.hasAttribute('src')) film.src='/workspace-loop.mp4';
+      film.play().catch(()=>{});
+    } else film.pause();
+  }
+  button.onclick=()=>setMotion(!panel.classList.contains('moving'));
+  preference.onchange=()=>setMotion(!preference.matches);
+  setMotion(!preference.matches);
+}
 function googleButton() {
   const place=el('googleSign');
   if (!cloud.googleId) {
@@ -123,7 +139,16 @@ function googleButton() {
   script.onload=()=>{
     google.accounts.id.initialize({client_id:cloud.googleId,nonce:cloud.nonce,auto_select:false,
       callback:res=>authenticate({action:'google',credential:res.credential},el('authMessage'))});
-    google.accounts.id.renderButton(place,{theme:'filled_black',size:'large',text:'continue_with'});
+    let previousWidth=0;
+    const sizeButton=()=>{
+      const width=Math.floor(place.clientWidth);
+      if(!width || width===previousWidth) return;
+      previousWidth=width;
+      place.replaceChildren();
+      google.accounts.id.renderButton(place,{theme:'filled_black',size:'large',text:'continue_with',width});
+    };
+    sizeButton();
+    new ResizeObserver(sizeButton).observe(place);
   };
   script.onerror=()=>{place.textContent='Google sign-in could not load. Refresh to retry.';};
   document.head.append(script);
@@ -263,7 +288,7 @@ async function boot() {
       document.body.classList.add('signed-in');
       el('authPanel').hidden=true;
       showSync('Saved to account');
-    } else {googleButton();}
+    } else {startLoginMotion();googleButton();}
   } catch(error) {el('authMessage').textContent=error.message;el('reloadAuth').hidden=false;}
 }
 boot();
