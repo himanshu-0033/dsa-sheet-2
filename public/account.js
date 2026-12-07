@@ -113,18 +113,15 @@ el('credentials').onsubmit=async event=>{
   } finally {el('submitCredentials').disabled=false;el('switchMode').disabled=false;}
 };
 function startLoginMotion(){
-  const film=el('loginFilm'), panel=el('authPanel'), button=el('loginMotion');
+  const film=el('loginFilm'), panel=el('authPanel');
   const preference=matchMedia('(prefers-reduced-motion: reduce)');
   function setMotion(on){
     panel.classList.toggle('moving',on);
-    button.textContent=on?'Pause motion':'Play motion';
-    button.setAttribute('aria-label',button.textContent);
     if(on){
       if(!film.hasAttribute('src')) film.src='/workspace-loop.mp4';
       film.play().catch(()=>{});
     } else film.pause();
   }
-  button.onclick=()=>setMotion(!panel.classList.contains('moving'));
   preference.onchange=()=>setMotion(!preference.matches);
   setMotion(!preference.matches);
 }
