@@ -140,3 +140,8 @@ body:has(#authPanel:not([hidden])) {
 @media (max-width: 700px) {
   #credentials input { font-size: 16px; }
 }
+
+.profileLinks { display: flex; gap: 4px; }
+.profileLinks a { display: grid; place-items: center; width: 44px; height: 44px; color: #bcb4b1; border-radius: 8px; }
+.profileLinks a:hover, .profileLinks a:focus-visible { color: white; background: #292526; }
+.profileLinks svg { width: 22px; height: 22px; fill: currentColor; }
