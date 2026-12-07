@@ -1,7 +1,6 @@
 import hashlib
 import json
 import os
-import re
 import secrets
 import time
 from datetime import datetime, timedelta, timezone
@@ -15,7 +14,6 @@ from google.oauth2 import id_token
 from pymongo import MongoClient
 from pymongo.errors import DuplicateKeyError, PyMongoError
 from werkzeug.exceptions import HTTPException
-from werkzeug.security import generate_password_hash, check_password_hash
 
 app = Flask(__name__, static_folder="public", static_url_path="")
 app.config["MAX_CONTENT_LENGTH"] = 1024 * 1024
@@ -41,7 +39,6 @@ def database():
         abort(503, "Account storage is not configured.")
     db = MongoClient(uri, serverSelectionTimeoutMS=6000, maxPoolSize=8)[os.getenv("MONGODB_DB", "dsa_sheet_2")]
     db.users.create_index("google", unique=True, sparse=True)
-    db.users.create_index("deskLogin", unique=True, sparse=True)
     db.sessions.create_index("expires", expireAfterSeconds=0)
     db.limits.create_index("expires", expireAfterSeconds=0)
     return db
@@ -78,7 +75,7 @@ def logged_in():
     token = request.cookies.get(COOKIE, "")
     if len(token) != 43:
         return None
-    session = database().sessions.find_one({"_id": digest(token), "provider": {"$in": ["google", "desk-password"]}, "expires": {"$gt": utc()}})
+    session = database().sessions.find_one({"_id": digest(token), "provider": "google", "expires": {"$gt": utc()}})
     return database().users.find_one({"_id": session["user"]}) if session else None
 
 
@@ -87,7 +84,7 @@ def empty_progress():
 
 
 def public_user(user):
-    return {"id": str(user["_id"]), "name": user.get("displayName", "")}
+    return {"id": str(user["_id"]), "email": user["email"]}
 
 
 def user_payload(user):
@@ -237,36 +234,11 @@ def account():
     if not isinstance(body, dict):
         abort(400, "Invalid request.")
     action = body.get("action")
-    if action in ("google", "register", "login"):
+    if action == "google":
         ip = request.remote_addr or ""
         if os.getenv("VERCEL"):
             ip = request.headers.get("x-vercel-forwarded-for", ip).split(",")[0]
         limit("auth", ip, 45)
-    if action in ("register", "login"):
-        login = body.get("loginId")
-        password = body.get("password")
-        if not isinstance(login, str) or not re.fullmatch(r"[a-z0-9_.-]{3,40}", login.strip().lower()):
-            abort(400, "Use 3-40 letters, numbers, dots, dashes or underscores for your login ID.")
-        login = login.strip().lower()
-        if not isinstance(password, str) or not 12 <= len(password) <= 128:
-            abort(400, "Use a password with 12-128 characters.")
-        limit("password", login, 25)
-        if action == "register":
-            name = body.get("name")
-            if not isinstance(name, str) or not 1 <= len(name.strip()) <= 50:
-                abort(400, "Enter your name (up to 50 characters).")
-            user = {"deskLogin": login, "passwordHash": generate_password_hash(password),
-                    "displayName": name.strip(), "version": 0}
-            try:
-                database().users.insert_one(user)
-            except DuplicateKeyError:
-                abort(409, "Choose a different login ID.")
-        else:
-            user = database().users.find_one({"deskLogin": login})
-            if not user or not check_password_hash(user["passwordHash"], password):
-                abort(401, "Incorrect login ID or password.")
-        return sign_in(user, "desk-password")
-    if action == "google":
         client_id = os.getenv("GOOGLE_CLIENT_ID")
         if not client_id:
             abort(503, "Google sign-in is not configured.")
@@ -275,7 +247,7 @@ def account():
         except (ValueError, TypeError):
             abort(401, "Invalid Google sign-in.")
         nonce = request.cookies.get(NONCE, "")
-        if not nonce or claims.get("nonce") != nonce or not claims.get("sub") or not claims.get("email_verified"):
+        if not nonce or claims.get("nonce") != nonce or not claims.get("sub") or claims.get("email_verified") is not True or not isinstance(claims.get("email"), str) or not claims["email"].strip():
             abort(401, "Refresh and try Google sign-in again.")
         sub = claims["sub"]
         try:
@@ -285,17 +257,11 @@ def account():
         except DuplicateKeyError:
             user = database().users.find_one({"google": sub})
         return sign_in(user)
-    if action not in ("profile", "logout", "change", "import"):
+    if action not in ("logout", "change", "import"):
         abort(400, "Unknown action.")
     user = logged_in()
     if not user or body.get("account") != str(user["_id"]):
         abort(401, "Account changed or session expired. Sign in again.")
-    if action == "profile":
-        name = body.get("name")
-        if not isinstance(name, str) or not 1 <= len(name.strip()) <= 50:
-            abort(400, "Enter a name between 1 and 50 characters.")
-        database().users.update_one({"_id": user["_id"]}, {"$set": {"displayName": name.strip()}})
-        return jsonify(name=name.strip())
     if action == "logout":
         database().sessions.delete_one({"_id":digest(request.cookies[COOKIE])})
         response = jsonify(ok=True)

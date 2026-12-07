@@ -13,24 +13,16 @@
   <div class="loginPane">
     <div class="brand"><span class="logo">{/}</span>DSA Desk</div>
     <div class="loginForm">
-      <h1 id="authHeading">Create your account</h1>
-      <p>Track your A2Z practice and pick up where you left off.</p>
+      <h1 id="authHeading">Sign in to DSA Desk</h1>
+      <p>Your verified email identifies your private practice workspace.</p>
       <div id="googleSign"></div>
-      <div class="authDivider">or continue with login ID</div>
-      <form id="credentials">
-        <label id="signupName">Full name<input id="newName" required maxlength="50" autocomplete="name" placeholder="Your full name"></label>
-        <label>Login ID<input id="deskId" required minlength="3" maxlength="40" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="e.g. himanshu_33"></label>
-        <label>Password<input id="deskPassword" required type="password" minlength="12" maxlength="128" autocomplete="new-password" placeholder="At least 12 characters"></label>
-        <button id="submitCredentials">Create account &rarr;</button>
-      </form>
-      <div class="authSwitch"><span id="switchHint">Already have an account?</span> <button id="switchMode">Sign in</button></div>
+      <p><a href="/privacy.html">Privacy policy</a></p>
       <p id="authMessage" role="status"></p>
       <button id="reloadAuth" hidden>Retry</button>
     </div>
   </div>
 </section>
 
-<dialog id="nameDialog" class="authbox"><form id="nameForm"><h2>What should we call you?</h2><label>Your name<input id="displayName" required maxlength="50" autocomplete="given-name"></label><p role="status" id="nameMessage"></p><button>Enter workspace</button></form></dialog>
 <dialog id="timeDialog" class="authbox"><form id="timeForm"><h2>Log solve time</h2><label>Minutes spent solving<input id="minutesInput" type="number" min="1" max="1440" step="1" required></label><button>Save time</button> <button type="button" id="skipTime">Skip</button></form></dialog>
 
 <aside><a class="brand" href="./"><span class="logo">{/}</span> DSA Desk</a><div class="navlabel">Workspace</div><nav aria-label="Workspace"><button data-view="all" class="active"><i data-icon="layers"></i>Practice sheet</button><button data-view="roadmap"><i data-icon="chart"></i>Study roadmap</button><button data-view="saved"><i data-icon="bookmark"></i>Bookmarks <small id="savedCount">0</small></button><button data-view="done"><i data-icon="check"></i>Completed <small id="doneCount">0</small></button></nav><button id="openProfile" class="profile" aria-label="Open practice profile"><b id="profileInitial"></b><div><span id="profileName"></span><small>View profile</small></div></button></aside>
@@ -39,5 +31,5 @@
 <p>Completed questions and bookmarks are combined. Existing account notes and revisit choices take priority.</p><button id="importLocal" hidden>Import progress from this browser</button></details>
 <p id="accountMessage" role="status"></p><button id="logout">Sign out</button></section></section><div class="content" id="practiceContent"><div class="accountbar"><span id="syncText" role="status"></span><button id="retrySync" hidden>Retry save</button><button id="manageAccount">My account</button></div><section class="hero"><div class="eyebrow"><span class="indicator"></span> Free practice sheet</div><h1><b id="sheetOwner" style="font-weight:inherit"></b> <span>A2Z</span> DSA Sheet</h1><p>Solve on LeetCode or GeeksforGeeks, then tick the question here to track your progress.</p><div class="metrics"><span><i data-icon="layers"></i><b id="topicTotal">–</b> topics</span><span><i data-icon="code"></i><b id="total">–</b> questions</span></div><div class="blocks" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div></section>
 <section class="progressbox"><div class="progressicon"><i data-icon="chart"></i></div><div class="progressinfo"><div><strong>Overall progress</strong><span id="pct">0%</span></div><progress id="progress" value="0" max="100"></progress></div><div class="ratio" id="ratio" role="status"></div></section>
-<section id="roadmap" hidden aria-label="Study roadmap"><div class="roadmap-phases" id="phaseLists"></div><section class="study-step"><h2 id="stepName"></h2><p id="stepCue"></p><div class="study-actions"><button id="drawSet" type="button">Practice 10 fresh questions</button><button id="allStep" type="button" hidden>Show all in pattern</button><span id="stepProgress" role="status"></span></div><label for="studyNote">My revision note</label><textarea rows="2" id="studyNote" maxlength="4000" placeholder="Trace a small input. Record the pattern, brute-force and improved approaches, time, and extra space."></textarea></section></section><div class="listhead"><h2 id="viewTitle">Practice topics</h2><select id="revisionFilter" aria-label="Filter by revision status"><option value="all">All revisit options</option><option value="revisit">Revisit</option><option value="visited">Can Revisit</option><option value="revised">No Revisit Required</option></select><label class="search"><i data-icon="search"></i><input id="search" type="search" placeholder="Search problems or topics" aria-label="Search problems or topics"></label></div><div id="results" aria-live="polite"></div><section id="topics" aria-label="Problems by topic">Loading sheet…</section><footer><span>Progress saves to your account</span></footer></div></main>
+<section id="roadmap" hidden aria-label="Study roadmap"><div class="roadmap-phases" id="phaseLists"></div><section class="study-step"><h2 id="stepName"></h2><p id="stepCue"></p><div class="study-actions"><button id="drawSet" type="button">Practice 10 fresh questions</button><button id="allStep" type="button" hidden>Show all in pattern</button><span id="stepProgress" role="status"></span></div><label for="studyNote">My revision note</label><textarea rows="2" id="studyNote" maxlength="4000" placeholder="Trace a small input. Record the pattern, brute-force and improved approaches, time, and extra space."></textarea></section></section><div class="listhead"><h2 id="viewTitle">Practice topics</h2><select id="revisionFilter" aria-label="Filter by revision status"><option value="all">All revisit options</option><option value="revisit">Revisit</option><option value="visited">Can Revisit</option><option value="revised">No Revisit Required</option></select><label class="search"><i data-icon="search"></i><input id="search" type="search" placeholder="Search problems or topics" aria-label="Search problems or topics"></label></div><div id="results" aria-live="polite"></div><section id="topics" aria-label="Problems by topic">Loading sheet…</section><footer><span>Progress saves to your account</span> <a href="/privacy.html">Privacy policy</a></footer></div></main>
 </body></html>
