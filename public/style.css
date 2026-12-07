@@ -104,3 +104,34 @@ dialog::backdrop{background:#000b}.accountbar{display:flex;align-items:center;ju
   .dashGrid > section { min-width: 0; }
 }
 #sessionLoading{min-height:100svh;display:grid;place-content:center;justify-items:center;color:var(--dim)}
+
+/* Keep the sign-in card centered while the ambient video fills the viewport. */
+body:has(#authPanel:not([hidden])) {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: clamp(12px, 3vw, 36px);
+}
+#authPanel {
+  width: min(1080px, 100%);
+  min-height: clamp(420px, 66svh, 620px);
+  margin: 0;
+  padding: 8px;
+  border: 1px solid #433731;
+  border-radius: 22px;
+  isolation: auto;
+  background: linear-gradient(155deg, #32221d, #111012 80%);
+}
+#authPanel .loginPhoto { border-radius: 15px; }
+#authPanel .loginPane { background: transparent; }
+#loginFilm { opacity: .32; }
+@media (max-width: 700px) {
+  #authPanel {
+    width: min(460px, 100%);
+    min-height: 0;
+    grid-template-rows: clamp(105px, 20svh, 160px) auto;
+    padding: 5px;
+    border-radius: 18px;
+  }
+  #authPanel .loginPhoto { border-radius: 13px 13px 0 0; }
+}
