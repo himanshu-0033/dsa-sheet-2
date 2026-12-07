@@ -78,5 +78,29 @@ dialog::backdrop{background:#000b}.accountbar{display:flex;align-items:center;ju
 #authPanel #googleSign{width:100%;overflow:hidden;color-scheme:light}
 #authPanel .loginForm input,#authPanel #submitCredentials{width:100%;box-sizing:border-box}
 
-@media(max-width:700px){#authPanel .loginPhoto{border-radius:18px 18px 0 0}#authPanel .loginPane{border-radius:0 0 18px 18px}}
+@media (max-width: 700px) {
+  #authPanel {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: clamp(96px, 18svh, 156px) auto;
+    align-content: start;
+    padding: 16px 12px;
+  }
+  #authPanel .loginPhoto { border-radius: 18px 18px 0 0; }
+  #authPanel .loginPane {
+    justify-content: flex-start;
+    gap: 18px;
+    padding: 22px 18px 24px;
+    border-radius: 0 0 18px 18px;
+  }
+  #authPanel .loginPane > .brand, #authPanel .loginForm {
+    width: 100%;
+    max-width: none;
+    padding: 0;
+  }
+  aside nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+  aside nav button, .accountbar button, .search, #revisionFilter { min-height: 44px; }
+  .loginForm a { display: inline-block; padding-block: 8px; }
+  .dashMetrics { grid-template-columns: repeat(auto-fit, minmax(105px, 1fr)); }
+  .dashGrid > section { min-width: 0; }
+}
 #sessionLoading{min-height:100svh;display:grid;place-content:center;justify-items:center;color:var(--dim)}
