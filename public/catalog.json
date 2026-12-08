@@ -6607,5 +6607,41 @@
     "url": "https://leetcode.com/problems/count-pairs-of-similar-strings/",
     "platform": "LeetCode",
     "difficulty": "Easy"
+  },
+  {
+    "id": "lc-maximum-product-of-the-length-of-two-palindromic-subsequences",
+    "topic": "Bit Manipulation",
+    "section": "Problems",
+    "title": "Maximum Product of the Length of Two Palindromic Subsequences",
+    "url": "https://leetcode.com/problems/maximum-product-of-the-length-of-two-palindromic-subsequences/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "drills": [
+      "Palindrome structure"
+    ]
+  },
+  {
+    "id": "lc-find-first-palindromic-string-in-the-array",
+    "topic": "Strings (Basic and Medium)",
+    "section": "Palindrome structure",
+    "title": "Find First Palindromic String in the Array",
+    "url": "https://leetcode.com/problems/find-first-palindromic-string-in-the-array/",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "drills": [
+      "Palindrome structure"
+    ]
+  },
+  {
+    "id": "lc-maximum-palindromes-after-operations",
+    "topic": "Greedy Algorithms",
+    "section": "Advanced Greedy",
+    "title": "Maximum Palindromes After Operations",
+    "url": "https://leetcode.com/problems/maximum-palindromes-after-operations/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "drills": [
+      "Palindrome structure"
+    ]
   }
 ]
