@@ -6643,5 +6643,47 @@
     "drills": [
       "Palindrome structure"
     ]
+  },
+  {
+    "id": "lc-minimum-average-difference",
+    "topic": "Arrays",
+    "section": "1d Prefix Sum",
+    "title": "Minimum Average Difference",
+    "url": "https://leetcode.com/problems/minimum-average-difference/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "drills": [
+      "Prefix aggregates"
+    ]
+  },
+  {
+    "id": "lc-check-if-all-as-appears-before-all-bs",
+    "topic": "Strings (Basic and Medium)",
+    "section": "String Fundamentals",
+    "title": "Check if All A's Appears Before All B's",
+    "url": "https://leetcode.com/problems/check-if-all-as-appears-before-all-bs/",
+    "platform": "LeetCode",
+    "difficulty": "Easy"
+  },
+  {
+    "id": "lc-split-array-with-same-average",
+    "topic": "Dynamic Programming",
+    "section": "0/1 Knapsack & Subsets",
+    "title": "Split Array With Same Average",
+    "url": "https://leetcode.com/problems/split-array-with-same-average/",
+    "platform": "LeetCode",
+    "difficulty": "Hard"
+  },
+  {
+    "id": "lc-number-of-ways-to-split-array",
+    "topic": "Arrays",
+    "section": "1d Prefix Sum",
+    "title": "Number of Ways to Split Array",
+    "url": "https://leetcode.com/problems/number-of-ways-to-split-array/",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "drills": [
+      "Prefix aggregates"
+    ]
   }
 ]
