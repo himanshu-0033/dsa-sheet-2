@@ -6775,5 +6775,365 @@
     "url": "https://www.geeksforgeeks.org/problems/optimal-binary-search-tree2214/1",
     "platform": "GeeksforGeeks",
     "difficulty": "Hard"
+  },
+  {
+    "id": "cses-1637",
+    "topic": "Dynamic Programming",
+    "section": "1D DP: counting and transitions",
+    "title": "Removing Digits",
+    "url": "https://cses.fi/problemset/task/1637/",
+    "platform": "CSES",
+    "difficulty": "Medium"
+  },
+  {
+    "id": "cses-2413",
+    "topic": "Dynamic Programming",
+    "section": "1D DP: counting and transitions",
+    "title": "Counting Towers",
+    "url": "https://cses.fi/problemset/task/2413/",
+    "platform": "CSES",
+    "difficulty": "Medium"
+  },
+  {
+    "id": "cses-1633",
+    "topic": "Dynamic Programming",
+    "section": "1D DP: counting and transitions",
+    "title": "Dice Combinations",
+    "url": "https://cses.fi/problemset/task/1633/",
+    "platform": "CSES",
+    "difficulty": "Medium"
+  },
+  {
+    "id": "atcoder-dp-q",
+    "topic": "Dynamic Programming",
+    "section": "1D DP: counting and transitions",
+    "title": "Q - Flowers",
+    "url": "https://atcoder.jp/contests/dp/tasks/dp_q",
+    "platform": "AtCoder",
+    "difficulty": "Medium"
+  },
+  {
+    "id": "cses-1746",
+    "topic": "Dynamic Programming",
+    "section": "2D DP: counting and probability",
+    "title": "Array Description",
+    "url": "https://cses.fi/problemset/task/1746/",
+    "platform": "CSES",
+    "difficulty": "Medium"
+  },
+  {
+    "id": "cses-1744",
+    "topic": "Dynamic Programming",
+    "section": "2D DP: counting and probability",
+    "title": "Rectangle Cutting",
+    "url": "https://cses.fi/problemset/task/1744/",
+    "platform": "CSES",
+    "difficulty": "Medium"
+  },
+  {
+    "id": "cses-1093",
+    "topic": "Dynamic Programming",
+    "section": "2D DP: counting and probability",
+    "title": "Two Sets II",
+    "url": "https://cses.fi/problemset/task/1093/",
+    "platform": "CSES",
+    "difficulty": "Medium"
+  },
+  {
+    "id": "atcoder-dp-i",
+    "topic": "Dynamic Programming",
+    "section": "2D DP: counting and probability",
+    "title": "I - Coins",
+    "url": "https://atcoder.jp/contests/dp/tasks/dp_i",
+    "platform": "AtCoder",
+    "difficulty": "Medium"
+  },
+  {
+    "id": "atcoder-dp-m",
+    "topic": "Dynamic Programming",
+    "section": "2D DP: counting and probability",
+    "title": "M - Candies",
+    "url": "https://atcoder.jp/contests/dp/tasks/dp_m",
+    "platform": "AtCoder",
+    "difficulty": "Hard"
+  },
+  {
+    "id": "atcoder-dp-s",
+    "topic": "Dynamic Programming",
+    "section": "2D DP: counting and probability",
+    "title": "S - Digit Sum",
+    "url": "https://atcoder.jp/contests/dp/tasks/dp_s",
+    "platform": "AtCoder",
+    "difficulty": "Hard"
+  },
+  {
+    "id": "atcoder-dp-t",
+    "topic": "Dynamic Programming",
+    "section": "2D DP: counting and probability",
+    "title": "T - Permutation",
+    "url": "https://atcoder.jp/contests/dp/tasks/dp_t",
+    "platform": "AtCoder",
+    "difficulty": "Hard"
+  },
+  {
+    "id": "cses-1653",
+    "topic": "Dynamic Programming",
+    "section": "2D DP: bitmasks and profiles",
+    "title": "Elevator Rides",
+    "url": "https://cses.fi/problemset/task/1653/",
+    "platform": "CSES",
+    "difficulty": "Hard"
+  },
+  {
+    "id": "cses-2181",
+    "topic": "Dynamic Programming",
+    "section": "2D DP: bitmasks and profiles",
+    "title": "Counting Tilings",
+    "url": "https://cses.fi/problemset/task/2181/",
+    "platform": "CSES",
+    "difficulty": "Hard"
+  },
+  {
+    "id": "atcoder-dp-o",
+    "topic": "Dynamic Programming",
+    "section": "2D DP: bitmasks and profiles",
+    "title": "O - Matching",
+    "url": "https://atcoder.jp/contests/dp/tasks/dp_o",
+    "platform": "AtCoder",
+    "difficulty": "Hard"
+  },
+  {
+    "id": "atcoder-dp-u",
+    "topic": "Dynamic Programming",
+    "section": "2D DP: bitmasks and profiles",
+    "title": "U - Grouping",
+    "url": "https://atcoder.jp/contests/dp/tasks/dp_u",
+    "platform": "AtCoder",
+    "difficulty": "Hard"
+  },
+  {
+    "id": "cses-1690",
+    "topic": "Dynamic Programming",
+    "section": "2D DP: bitmasks and profiles",
+    "title": "Hamiltonian Flights",
+    "url": "https://cses.fi/problemset/task/1690/",
+    "platform": "CSES",
+    "difficulty": "Hard"
+  },
+  {
+    "id": "atcoder-dp-z",
+    "topic": "Dynamic Programming",
+    "section": "1D DP: optimized transitions",
+    "title": "Z - Frog 3",
+    "url": "https://atcoder.jp/contests/dp/tasks/dp_z",
+    "platform": "AtCoder",
+    "difficulty": "Hard"
+  },
+  {
+    "id": "cses-1194",
+    "topic": "Graphs",
+    "section": "Shortest Path Algorithms",
+    "title": "Monsters",
+    "url": "https://cses.fi/problemset/task/1194/",
+    "platform": "CSES",
+    "difficulty": "Medium"
+  },
+  {
+    "id": "cses-1195",
+    "topic": "Graphs",
+    "section": "Shortest Path Algorithms",
+    "title": "Flight Discount",
+    "url": "https://cses.fi/problemset/task/1195/",
+    "platform": "CSES",
+    "difficulty": "Medium"
+  },
+  {
+    "id": "cses-1202",
+    "topic": "Graphs",
+    "section": "Advanced graphs: paths and components",
+    "title": "Investigation",
+    "url": "https://cses.fi/problemset/task/1202/",
+    "platform": "CSES",
+    "difficulty": "Hard"
+  },
+  {
+    "id": "cses-1684",
+    "topic": "Graphs",
+    "section": "Advanced graphs: paths and components",
+    "title": "Giant Pizza",
+    "url": "https://cses.fi/problemset/task/1684/",
+    "platform": "CSES",
+    "difficulty": "Hard"
+  },
+  {
+    "id": "cses-1686",
+    "topic": "Graphs",
+    "section": "Advanced graphs: paths and components",
+    "title": "Coin Collector",
+    "url": "https://cses.fi/problemset/task/1686/",
+    "platform": "CSES",
+    "difficulty": "Hard"
+  },
+  {
+    "id": "cses-1160",
+    "topic": "Graphs",
+    "section": "Advanced graphs: paths and components",
+    "title": "Planets Queries II",
+    "url": "https://cses.fi/problemset/task/1160/",
+    "platform": "CSES",
+    "difficulty": "Hard"
+  },
+  {
+    "id": "cses-1137",
+    "topic": "Graphs",
+    "section": "Advanced graphs: tree queries",
+    "title": "Subtree Queries",
+    "url": "https://cses.fi/problemset/task/1137/",
+    "platform": "CSES",
+    "difficulty": "Medium"
+  },
+  {
+    "id": "cses-1138",
+    "topic": "Graphs",
+    "section": "Advanced graphs: tree queries",
+    "title": "Path Queries",
+    "url": "https://cses.fi/problemset/task/1138/",
+    "platform": "CSES",
+    "difficulty": "Medium"
+  },
+  {
+    "id": "cses-2134",
+    "topic": "Graphs",
+    "section": "Advanced graphs: tree queries",
+    "title": "Path Queries II",
+    "url": "https://cses.fi/problemset/task/2134/",
+    "platform": "CSES",
+    "difficulty": "Hard"
+  },
+  {
+    "id": "cses-2080",
+    "topic": "Graphs",
+    "section": "Advanced graphs: tree queries",
+    "title": "Fixed-Length Paths I",
+    "url": "https://cses.fi/problemset/task/2080/",
+    "platform": "CSES",
+    "difficulty": "Hard"
+  },
+  {
+    "id": "cses-1143",
+    "topic": "Arrays",
+    "section": "Range queries and segment trees",
+    "title": "Hotel Queries",
+    "url": "https://cses.fi/problemset/task/1143/",
+    "platform": "CSES",
+    "difficulty": "Medium"
+  },
+  {
+    "id": "cses-1749",
+    "topic": "Arrays",
+    "section": "Range queries and segment trees",
+    "title": "List Removals",
+    "url": "https://cses.fi/problemset/task/1749/",
+    "platform": "CSES",
+    "difficulty": "Medium"
+  },
+  {
+    "id": "cses-1144",
+    "topic": "Arrays",
+    "section": "Range queries and segment trees",
+    "title": "Salary Queries",
+    "url": "https://cses.fi/problemset/task/1144/",
+    "platform": "CSES",
+    "difficulty": "Medium"
+  },
+  {
+    "id": "cses-1737",
+    "topic": "Arrays",
+    "section": "Range queries and segment trees",
+    "title": "Range Queries and Copies",
+    "url": "https://cses.fi/problemset/task/1737/",
+    "platform": "CSES",
+    "difficulty": "Hard"
+  },
+  {
+    "id": "cses-2416",
+    "topic": "Arrays",
+    "section": "Range queries and segment trees",
+    "title": "Increasing Array Queries",
+    "url": "https://cses.fi/problemset/task/2416/",
+    "platform": "CSES",
+    "difficulty": "Hard"
+  },
+  {
+    "id": "cses-1632",
+    "topic": "Greedy Algorithms",
+    "section": "Intervals & Scheduling",
+    "title": "Movie Festival II",
+    "url": "https://cses.fi/problemset/task/1632/",
+    "platform": "CSES",
+    "difficulty": "Medium"
+  },
+  {
+    "id": "cses-1630",
+    "topic": "Greedy Algorithms",
+    "section": "Intervals & Scheduling",
+    "title": "Tasks and Deadlines",
+    "url": "https://cses.fi/problemset/task/1630/",
+    "platform": "CSES",
+    "difficulty": "Medium"
+  },
+  {
+    "id": "cses-1620",
+    "topic": "Binary Search",
+    "section": "Search on Answer",
+    "title": "Factory Machines",
+    "url": "https://cses.fi/problemset/task/1620/",
+    "platform": "CSES",
+    "difficulty": "Medium"
+  },
+  {
+    "id": "cses-1733",
+    "topic": "Strings (Advanced Algo)",
+    "section": "String periodicity",
+    "title": "Finding Periods",
+    "url": "https://cses.fi/problemset/task/1733/",
+    "platform": "CSES",
+    "difficulty": "Medium"
+  },
+  {
+    "id": "cses-1113",
+    "topic": "Strings (Advanced Algo)",
+    "section": "String reconstruction and queries",
+    "title": "String Transform",
+    "url": "https://cses.fi/problemset/task/1113/",
+    "platform": "CSES",
+    "difficulty": "Hard"
+  },
+  {
+    "id": "cses-2420",
+    "topic": "Strings (Advanced Algo)",
+    "section": "String reconstruction and queries",
+    "title": "Palindrome Queries",
+    "url": "https://cses.fi/problemset/task/2420/",
+    "platform": "CSES",
+    "difficulty": "Hard"
+  },
+  {
+    "id": "cses-1112",
+    "topic": "Strings (Advanced Algo)",
+    "section": "String reconstruction and queries",
+    "title": "Required Substring",
+    "url": "https://cses.fi/problemset/task/1112/",
+    "platform": "CSES",
+    "difficulty": "Hard"
+  },
+  {
+    "id": "cses-2217",
+    "topic": "Arrays",
+    "section": "Core Manipulations",
+    "title": "Collecting Numbers II",
+    "url": "https://cses.fi/problemset/task/2217/",
+    "platform": "CSES",
+    "difficulty": "Medium"
   }
 ]
