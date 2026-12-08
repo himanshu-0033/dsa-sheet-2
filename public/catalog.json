@@ -6685,5 +6685,95 @@
     "drills": [
       "Prefix aggregates"
     ]
+  },
+  {
+    "id": "cses-1736",
+    "topic": "Arrays",
+    "section": "Range queries and segment trees",
+    "title": "Polynomial Queries",
+    "url": "https://cses.fi/problemset/task/1736/",
+    "platform": "CSES",
+    "difficulty": "Hard"
+  },
+  {
+    "id": "cses-1711",
+    "topic": "Graphs",
+    "section": "Advanced graphs: network flow",
+    "title": "Distinct Routes",
+    "url": "https://cses.fi/problemset/task/1711/",
+    "platform": "CSES",
+    "difficulty": "Hard"
+  },
+  {
+    "id": "cf-342e",
+    "topic": "Graphs",
+    "section": "Advanced graphs: tree queries",
+    "title": "Xenia and Tree",
+    "url": "https://codeforces.com/problemset/problem/342/E",
+    "platform": "Codeforces",
+    "difficulty": "Hard"
+  },
+  {
+    "id": "cf-609e",
+    "topic": "Graphs",
+    "section": "Minimum Spanning Tree",
+    "title": "Minimum spanning tree for each edge",
+    "url": "https://codeforces.com/problemset/problem/609/E",
+    "platform": "Codeforces",
+    "difficulty": "Hard"
+  },
+  {
+    "id": "code360-983635",
+    "topic": "Recursion",
+    "section": "Backtracking with memoization",
+    "title": "Word Break II",
+    "url": "https://www.naukri.com/code360/problems/word-break-ii_983635",
+    "platform": "Code360",
+    "difficulty": "Hard"
+  },
+  {
+    "id": "hr-kitty-tree",
+    "topic": "Graphs",
+    "section": "Advanced graphs: tree queries",
+    "title": "Kitty's Calculations on a Tree",
+    "url": "https://www.hackerrank.com/challenges/kittys-calculations-on-a-tree/problem",
+    "platform": "HackerRank",
+    "difficulty": "Hard"
+  },
+  {
+    "id": "cc-divmac",
+    "topic": "Arrays",
+    "section": "Range queries and segment trees",
+    "title": "Dividing Machine",
+    "url": "https://www.codechef.com/problems/DIVMAC",
+    "platform": "CodeChef",
+    "difficulty": "Hard"
+  },
+  {
+    "id": "spoj-mkthnum",
+    "topic": "Arrays",
+    "section": "Range queries and segment trees",
+    "title": "K-th Number",
+    "url": "https://www.spoj.com/SPOJ/problems/MKTHNUM/",
+    "platform": "SPOJ",
+    "difficulty": "Hard"
+  },
+  {
+    "id": "atcoder-dp-w",
+    "topic": "Dynamic Programming",
+    "section": "1D DP with range updates",
+    "title": "W - Intervals",
+    "url": "https://atcoder.jp/contests/dp/tasks/dp_w",
+    "platform": "AtCoder",
+    "difficulty": "Hard"
+  },
+  {
+    "id": "gfg-optimal-bst",
+    "topic": "Dynamic Programming",
+    "section": "2D interval DP",
+    "title": "Optimal Binary Search Tree",
+    "url": "https://www.geeksforgeeks.org/problems/optimal-binary-search-tree2214/1",
+    "platform": "GeeksforGeeks",
+    "difficulty": "Hard"
   }
 ]

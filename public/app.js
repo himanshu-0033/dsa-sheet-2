@@ -54,8 +54,12 @@ function row(p) {
   const level = difficultyStars[p.difficulty];
   const stars = '\u2605'.repeat(level) + '\u2606'.repeat(4 - level);
   const difficulty = '<span class="difficulty" title="' + escapeText(p.difficulty) + '"><span class="stars" aria-hidden="true">' + stars + '</span> ' + escapeText(p.difficulty) + '</span>';
-  const link = (url, text) => '<a class="practice" target="_blank" rel="noopener" href="' + escapeText(url) + '" aria-label="' + text + ' · ' + title + '"><img width="18" height="18" alt="" src="' + platformLogos[text] + '"></a>';
-  return '<div class="row"><input type="checkbox" id="p' + p.id + '" data-done="' + p.id + '" ' + (state.done.has(p.id) ? 'checked' : '') + '><label for="p' + p.id + '">' + title + containerHint + '</label>' + difficulty + link(p.url,primary) + revision + '<button class="save" data-save="' + p.id + '" aria-label="Bookmark ' + title + '" aria-pressed="' + state.saved.has(p.id) + '">' + icon('bookmark') + '</button></div>';
+  const judge = escapeText(primary);
+  const badge = platformLogos[primary]
+    ? '<img width="18" height="18" alt="" src="' + platformLogos[primary] + '">'
+    : icon('code');
+  const link = '<a class="practice" target="_blank" rel="noopener" href="' + escapeText(p.url) + '" title="' + judge + '" aria-label="' + judge + ' - ' + title + '">' + badge + '</a>';
+  return '<div class="row"><input type="checkbox" id="p' + p.id + '" data-done="' + p.id + '" ' + (state.done.has(p.id) ? 'checked' : '') + '><label for="p' + p.id + '">' + title + containerHint + '</label>' + difficulty + link + revision + '<button class="save" data-save="' + p.id + '" aria-label="Bookmark ' + title + '" aria-pressed="' + state.saved.has(p.id) + '">' + icon('bookmark') + '</button></div>';
 }
 const inTopic = (...names) => p => names.includes(p.topic);
 const inSection = (topic, pattern) => p => p.topic === topic && pattern.test(p.section);
@@ -82,6 +86,7 @@ const phases = [
     ['Greedy', inTopic('Greedy Algorithms'), 'State the local choice. Try to exchange it with the first choice of an optimal solution.'],
     ['Intervals', inSection('Greedy Algorithms', /interval|schedul/i), 'Sort by start for merging or by finish for scheduling. Decide how touching endpoints are treated.'],
     ['Graphs', inTopic('Graphs'), 'Trace a traversal from one vertex. Check disconnected components, visited state and edge direction.'],
+    ['Range queries and segment trees', inSection('Arrays', /range queries and segment trees/i), 'Choose what each segment stores and how an update combines with earlier updates.'],
     ['Advanced graphs', inSection('Graphs', /shortest|spanning|topolog|union|advanced|hard|additional/i), 'Separate prerequisite ordering, shortest paths and connectivity. Each needs a different invariant.'],
     ['1D dynamic programming', inSection('Dynamic Programming', /1d dp|^lis$|increasing subsequence/i), 'Define one state per position or amount. Write its dependencies before choosing the fill order.'],
     ['2D dynamic programming', inSection('Dynamic Programming', /2d|grids|strings|knapsack|subsequence|stocks|mcm/i), 'Name both coordinates of the state, draw the base row or column, and trace the first transition.'],
