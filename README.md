@@ -2,7 +2,7 @@
 
 **Project owner and contributor:** [Himanshu Malik (@himanshu-0033)](https://github.com/himanshu-0033) · [LinkedIn](https://www.linkedin.com/in/himanshu-malik-a3aa0331a/) · [View contributions](https://github.com/himanshu-0033/dsa-sheet-2/commits/main/?author=himanshu-0033)
 
-A web app for working through **682 data structures and algorithms problems across 21 topics**. Open a problem on LeetCode or GeeksforGeeks, solve it there, then check it off in your sheet. Bookmarks, revision choices, and roadmap notes follow your account across devices.
+A web app for working through **688 data structures and algorithms problems across 21 topics**. Open a problem on LeetCode or GeeksforGeeks, solve it there, then check it off in your sheet. Bookmarks, revision choices, and roadmap notes follow your account across devices.
 
 **[Open DSA Desk](https://himanshumalik0033.tech/) · [Explore problems without signing in](https://himanshumalik0033.tech/preview.html) · [Privacy policy](https://himanshumalik0033.tech/privacy.html)**
 
@@ -68,10 +68,10 @@ If another device writes first, the API reloads the record and retries the chang
 
 ```mermaid
 pie showData
-    title All 682 practice questions
+    title All 688 practice questions
     "Basic" : 51
-    "Easy" : 195
-    "Medium" : 351
+    "Easy" : 200
+    "Medium" : 352
     "Hard" : 85
 ```
 

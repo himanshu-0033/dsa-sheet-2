@@ -6561,5 +6561,59 @@
     "url": "https://leetcode.com/problems/russian-doll-envelopes/",
     "platform": "LeetCode",
     "difficulty": "Hard"
+  },
+  {
+    "id": "lc-sort-array-by-increasing-frequency",
+    "topic": "Hashing",
+    "section": "Intermediate Hashmap Problems",
+    "title": "Sort Array by Increasing Frequency",
+    "url": "https://leetcode.com/problems/sort-array-by-increasing-frequency/",
+    "platform": "LeetCode",
+    "difficulty": "Easy"
+  },
+  {
+    "id": "lc-percentage-of-letter-in-string",
+    "topic": "Strings (Basic and Medium)",
+    "section": "String Fundamentals",
+    "title": "Percentage of Letter in String",
+    "url": "https://leetcode.com/problems/percentage-of-letter-in-string/",
+    "platform": "LeetCode",
+    "difficulty": "Easy"
+  },
+  {
+    "id": "lc-maximum-number-of-pairs-in-array",
+    "topic": "Hashing",
+    "section": "Hashmap Fundamentals",
+    "title": "Maximum Number of Pairs in Array",
+    "url": "https://leetcode.com/problems/maximum-number-of-pairs-in-array/",
+    "platform": "LeetCode",
+    "difficulty": "Easy"
+  },
+  {
+    "id": "lc-node-with-highest-edge-score",
+    "topic": "Graphs",
+    "section": "Graphs Fundamentals & Traversals",
+    "title": "Node With Highest Edge Score",
+    "url": "https://leetcode.com/problems/node-with-highest-edge-score/",
+    "platform": "LeetCode",
+    "difficulty": "Medium"
+  },
+  {
+    "id": "lc-most-frequent-even-element",
+    "topic": "Hashing",
+    "section": "Hashmap Fundamentals",
+    "title": "Most Frequent Even Element",
+    "url": "https://leetcode.com/problems/most-frequent-even-element/",
+    "platform": "LeetCode",
+    "difficulty": "Easy"
+  },
+  {
+    "id": "lc-count-pairs-of-similar-strings",
+    "topic": "Hashing",
+    "section": "Intermediate Hashmap Problems",
+    "title": "Count Pairs Of Similar Strings",
+    "url": "https://leetcode.com/problems/count-pairs-of-similar-strings/",
+    "platform": "LeetCode",
+    "difficulty": "Easy"
   }
 ]
