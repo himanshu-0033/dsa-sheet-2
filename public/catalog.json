@@ -3683,7 +3683,7 @@
     "id": "Dynamic Programming-288",
     "topic": "Dynamic Programming",
     "section": "1D DP",
-    "title": "Frog Jump",
+    "title": "Frog Jump (Minimum Energy)",
     "url": "https://www.geeksforgeeks.org/problems/geek-jump/1",
     "platform": "GeeksforGeeks",
     "difficulty": "Medium"
@@ -3888,6 +3888,7 @@
   },
   {
     "id": "Dynamic Programming-324",
+    "previousIds": ["gfg-708220"],
     "topic": "Dynamic Programming",
     "section": "DP on subsequences",
     "title": "Target Sum",
@@ -6467,7 +6468,7 @@
     "id": "lc-frog-jump",
     "topic": "Dynamic Programming",
     "section": "1D DP (Intro to State & Transitions)",
-    "title": "Frog Jump",
+    "title": "Frog Jump (Cross the River)",
     "url": "https://leetcode.com/problems/frog-jump/",
     "platform": "LeetCode",
     "difficulty": "Hard"
@@ -6507,15 +6508,6 @@
     "url": "https://leetcode.com/problems/dungeon-game/",
     "platform": "LeetCode",
     "difficulty": "Hard"
-  },
-  {
-    "id": "gfg-708220",
-    "topic": "Dynamic Programming",
-    "section": "0/1 Knapsack & Subsets",
-    "title": "Target Sum",
-    "url": "https://www.geeksforgeeks.org/problems/target-sum-1626326450/1",
-    "platform": "GeeksforGeeks",
-    "difficulty": "Medium"
   },
   {
     "id": "lc-partition-array-into-two-arrays-to-minimize-sum-difference",

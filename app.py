@@ -121,8 +121,21 @@ def profile_png(encoded):
     return "data:image/png;base64," + base64.b64encode(png).decode("ascii")
 
 
+def account_progress(user):
+    progress = user.get("progress", empty_progress())
+    for field in ("done", "saved"):
+        progress[field] = list(dict.fromkeys(IDS.get(key, key) for key in progress[field]))
+    for field in ("minutes", "loggedAt", "completedAt", "revision"):
+        values = progress.get(field, {})
+        for key in list(values):
+            canonical = IDS.get(key, key)
+            if canonical != key:
+                values.setdefault(canonical, values.pop(key))
+    return progress
+
+
 def user_payload(user):
-    return {"user": public_user(user), "progress": user.get("progress", empty_progress())}
+    return {"user": public_user(user), "progress": account_progress(user)}
 
 
 def sign_in(user, provider="google"):
@@ -216,7 +229,7 @@ def merge_backup(progress, backup):
 
 def save(user, body, importing):
     for _ in range(6):
-        progress = user.get("progress", empty_progress())
+        progress = account_progress(user)
         skipped = 0
         if importing:
             skipped = merge_backup(progress, body.get("backup"))
