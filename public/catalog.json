@@ -7135,5 +7135,77 @@
     "url": "https://cses.fi/problemset/task/2217/",
     "platform": "CSES",
     "difficulty": "Medium"
+  },
+  {
+    "id": "cc-flipcoin",
+    "topic": "Arrays",
+    "section": "Range queries and segment trees",
+    "title": "Flipping Coins",
+    "url": "https://www.codechef.com/problems/FLIPCOIN",
+    "platform": "CodeChef",
+    "difficulty": "Medium"
+  },
+  {
+    "id": "cc-multq3",
+    "topic": "Arrays",
+    "section": "Range queries and segment trees",
+    "title": "Multiples of 3",
+    "url": "https://www.codechef.com/problems/MULTQ3",
+    "platform": "CodeChef",
+    "difficulty": "Hard"
+  },
+  {
+    "id": "cc-cletab",
+    "topic": "Greedy Algorithms",
+    "section": "Advanced Greedy",
+    "title": "Cleaning Tables",
+    "url": "https://www.codechef.com/problems/CLETAB",
+    "platform": "CodeChef",
+    "difficulty": "Medium"
+  },
+  {
+    "id": "cf-295a",
+    "topic": "Arrays",
+    "section": "Difference Arrays and Sweep Line",
+    "title": "Greg and Array",
+    "url": "https://codeforces.com/problemset/problem/295/A",
+    "platform": "Codeforces",
+    "difficulty": "Medium"
+  },
+  {
+    "id": "cf-1324e",
+    "topic": "Dynamic Programming",
+    "section": "2D DP: time and choices",
+    "title": "Sleeping Schedule",
+    "url": "https://codeforces.com/problemset/problem/1324/E",
+    "platform": "Codeforces",
+    "difficulty": "Medium"
+  },
+  {
+    "id": "cf-380c",
+    "topic": "Arrays",
+    "section": "Range queries and segment trees",
+    "title": "Sereja and Brackets",
+    "url": "https://codeforces.com/problemset/problem/380/C",
+    "platform": "Codeforces",
+    "difficulty": "Hard"
+  },
+  {
+    "id": "atcoder-dp-v",
+    "topic": "Graphs",
+    "section": "Advanced graphs: tree rerooting DP",
+    "title": "V - Subtree",
+    "url": "https://atcoder.jp/contests/dp/tasks/dp_v",
+    "platform": "AtCoder",
+    "difficulty": "Hard"
+  },
+  {
+    "id": "cses-2206",
+    "topic": "Arrays",
+    "section": "Range queries and segment trees",
+    "title": "Pizzeria Queries",
+    "url": "https://cses.fi/problemset/task/2206/",
+    "platform": "CSES",
+    "difficulty": "Medium"
   }
 ]
